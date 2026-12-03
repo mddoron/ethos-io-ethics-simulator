@@ -1,5 +1,5 @@
 /**
- * tester/tests/_shared.js — helpers the test files share.
+ * tester/tests/shared.js — helpers the test files share.
  */
 (function () {
   'use strict';

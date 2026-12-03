@@ -173,6 +173,11 @@
       expected: 'After every click, the page matches the spec for that policy',
       run: async (ctx, t) => {
         const pg = await open(ctx), order = gray(S.decisions.map(d => d.options.length));
+        // The sweep skips the URL check, so switch off this frame's URL updates. Its hundreds of
+        // history.replaceState calls trip the browser's history rate limit. Chrome counts per frame, but other
+        // browsers (Safari, Firefox) can count across the tab, so the next tests' URL updates fail too and the
+        // page swallows the error: the preset and Reset "URL code" checks then read an empty code.
+        try { pg.win.history.replaceState = function () {}; } catch (e) { /* keep going: only the URL check would suffer */ }
         const steps = ctx.opts.full ? order : sample(order, 150);
         let prev = null, bad = 0;
         for (let i = 0; i < steps.length; i++) {

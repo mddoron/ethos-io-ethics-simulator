@@ -10,9 +10,11 @@ Serve the project folder over http, then open the tester:
 cd ethos-io-ethics-simulator && python3 -m http.server 8765
 ```
 
-Open <http://localhost:8765/tester/>. Press **Run all**, or a suite button. To run everything as soon as the page opens, use `http://localhost:8765/tester/?run=all`.
+Open <http://localhost:8765/tester/tests.html>. Press **Run all**, or a suite button. To run everything as soon as the page opens, use `http://localhost:8765/tester/tests.html?run=all`.
 
-Opening `tester/index.html` straight from disk (`file://`) still runs the spec, model and engine tests. The page tests are **skipped**, because browsers block reading pages in frames opened from disk.
+Opening `tester/tests.html` straight from disk (`file://`) still runs the spec, model and engine tests. The page tests are **skipped**, because browsers block reading pages in frames opened from disk.
+
+**On GitHub Pages** the tester runs as deployed, at `…/tester/tests.html`. Keep the empty `.nojekyll` file in the repository root: without it, GitHub's Jekyll build drops files whose names start with `_`.
 
 A full run takes about 40 seconds. It includes a click-through of all 2,916 policies. Untick **Full sweep** to click through a 150-policy sample instead.
 
@@ -83,7 +85,7 @@ Edited cells are highlighted, and hovering over one shows the spec value. Edits 
 
 ```
 tester/
-  index.html                 the runner page
+  tests.html                 the runner page
   css/tester.css
   lib/docx.js                reads .docx files in the browser (no libraries)
   lib/spec.js                turns the doc into data: decisions, rules, traces, §4.2 tests…
