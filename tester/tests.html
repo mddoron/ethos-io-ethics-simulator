@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethos.io v0.7 · Test suite</title>
+<link rel="stylesheet" href="css/tester.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Ethos.io</b> test suite <span class="muted">· checks the site against the design spec</span></div>
+  <div id="spec-info" class="spec-info">Loading the design spec…</div>
+</header>
+
+<p id="file-note" class="file-note" hidden>Opened from <code>file://</code>: the spec, model and engine tests run, but the browser blocks reading page frames, so the page tests will be <b>skipped</b>. Serve the folder over http to run everything — see <code>README.md</code> (e.g. <code>python3 -m http.server</code> in the project folder, then open <code>/tester/</code>).</p>
+
+<div class="layout">
+  <aside class="side">
+    <h2>Run</h2>
+    <div id="suites" class="suites"></div>
+    <div class="row-btns">
+      <button type="button" id="stop" class="btn-sm">Stop</button>
+      <button type="button" id="rerun-failed" class="btn-sm">Re-run failed</button>
+    </div>
+
+    <h2>Options</h2>
+    <label class="opt">Target site <input id="site" type="text" value="../0.7/" spellcheck="false"></label>
+    <label class="opt chk"><input id="full" type="checkbox" checked> Full sweep (all 2,916 policies by clicking; slower)</label>
+    <label class="opt chk"><input id="show-frames" type="checkbox"> Show page frames while testing</label>
+
+    <h2>Design spec</h2>
+    <p class="muted small">The tests are built from the spec. When it changes, drop the new <b>.docx</b> anywhere on this page, or pick it:</p>
+    <label class="drop">Choose .docx… <input id="docx-input" type="file" accept=".docx"></label>
+
+    <h2>Report</h2>
+    <div class="row-btns">
+      <button type="button" id="csv" class="btn-sm">Export CSV</button>
+      <button type="button" id="json" class="btn-sm">Export JSON</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="progress" class="progress" hidden><div class="fill"></div><div class="lab"></div></div>
+    <div class="toolbar">
+      <div class="views" role="group" aria-label="View">
+        <button type="button" data-view="cases" aria-pressed="true">Test cases</button>
+        <button type="button" data-view="trace" aria-pressed="false">Traceability to the spec</button>
+      </div>
+      <input id="q" type="search" placeholder="Filter by ID, title or spec §" aria-label="Filter test cases">
+      <button type="button" id="expand" class="btn-sm">Expand / collapse</button>
+    </div>
+    <div id="summary" class="summary"></div>
+    <div id="cases" class="cases"></div>
+    <div id="trace" class="trace" hidden></div>
+  </main>
+</div>
+
+<details class="levers-drawer" id="levers-drawer">
+  <summary>Levers · edit the spec on the fly <span id="lever-status" class="muted"></span></summary>
+  <div id="levers"></div>
+</details>
+
+<div class="drop-overlay">Drop the design spec (.docx)</div>
+<div id="frames" class="frames" aria-hidden="true"></div>
+
+<script src="spec/design-spec.docx.js"></script>
+<script src="lib/docx.js"></script>
+<script src="lib/spec.js"></script>
+<script src="lib/reference.js"></script>
+<script src="lib/harness.js"></script>
+<script src="lib/runner.js"></script>
+<script src="lib/levers.js"></script>
+<script src="tests/_shared.js"></script>
+<script src="tests/spec.tests.js"></script>
+<script src="tests/global.tests.js"></script>
+<script src="tests/home.tests.js"></script>
+<script src="tests/simulator-engine.tests.js"></script>
+<script src="tests/simulator-ui.tests.js"></script>
+<script src="tests/model.tests.js"></script>
+<script src="tests/references.tests.js"></script>
+<script src="tests/design-doc-plan.tests.js"></script>
+</body>
+</html>
