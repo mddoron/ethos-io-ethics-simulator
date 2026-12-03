@@ -1,0 +1,73 @@
+/**
+ * js/home-page.js — Page 1 (Home): group, scenario overview, stakeholders, tensions and the video.
+ * All text comes from js/content-data.js (generated from the design spec).
+ * Author: [Member Name]
+ */
+(function () {
+  'use strict';
+  const E = window.Ethos, C = E.C, h = E.h;
+  const app = document.getElementById('app');
+  const kicker = (t, extra) => h('div', { class: 'kicker', style: extra }, t);
+  const g = C.group;
+
+  // Hero: the case file
+  const lines = (arr) => arr.map((x, i) => [i ? h('br') : null, x]);
+  app.appendChild(h('section', { class: 'hero' },
+    h('div', { class: 'hero-main' },
+      kicker('Case file · Credit scoring'),
+      h('h1', { class: 'h-display' }, 'Who gets credit when a lender lets an AI decide?'),
+      h('p', { class: 'lede' }, C.intro),
+      h('div', { class: 'btn-row' },
+        h('a', { class: 'btn btn-dark', href: 'simulator.html' }, 'Try the simulator →'),
+        h('a', { class: 'btn btn-line', href: 'model.html' }, 'How the model works'))),
+    h('aside', { class: 'file-card', 'aria-label': 'File details' },
+      h('div', { class: 'head' }, h('strong', null, 'File details'), h('span', { class: 'draft' }, 'DRAFT ' + C.version)),
+      h('div', { class: 'file-grid' },
+        h('span', { class: 'k' }, 'Group'), h('span', null, g.name),
+        h('span', { class: 'k' }, 'Content team'), h('span', null, lines(g.contentTeam)),
+        h('span', { class: 'k' }, 'Dev team'), h('span', null, lines(g.devTeam)),
+        h('span', { class: 'k' }, 'Lender'), h('span', null, 'Ethos.io, a fictional Philippine digital bank'),
+        h('span', { class: 'k' }, 'Decision'), h('span', null, 'Approve or decline a small personal or micro-business loan'),
+        h('span', { class: 'k' }, 'Repository'), h('span', null, g.repository || '[TBD]')))));
+
+  // Exhibit A: the video (F-H3). Paste the YouTube embed URL into the design doc's group details, or into content-data.js.
+  const video = g.videoUrl
+    ? h('div', { class: 'video' }, h('iframe', { src: g.videoUrl, title: 'Ethos.io walkthrough video', allow: 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: true, loading: 'lazy' }))
+    : h('div', { class: 'video', role: 'img', 'aria-label': 'Video placeholder' }, 'YouTube embed · 16:9', h('br'), '[TBD: video link]');
+  app.appendChild(h('section', { class: 'exhibit' },
+    h('div', { class: 'exhibit-side' }, h('span', { class: 'kicker' }, 'Exhibit A'), h('span', { class: 't' }, 'The walkthrough video'), h('span', { class: 's' }, '10–12 minutes, public or unlisted on YouTube.')),
+    video));
+
+  // 1.1 Scenario and guiding question
+  app.appendChild(h('section', { class: 'ruled' },
+    h('div', { class: 'col-wide' }, kicker('1.1 The scenario', { marginBottom: '14px' }), h('p', { style: { margin: 0 } }, C.scenario)),
+    h('div', { class: 'col-narrow' }, kicker('Guiding question', { marginBottom: '14px' }), h('p', { class: 'quote-lg' }, '“' + C.guidingQuestion + '”'))));
+
+  // 1.2 Societal significance
+  const sg = C.significance;
+  app.appendChild(h('section', { class: 'section' },
+    kicker('1.2 Societal significance'),
+    h('div', { class: 'lead-fig' }, h('div', { class: 'fig', 'aria-hidden': 'true' }, sg.lead.figure), h('p', null, sg.lead.text)),
+    h('div', { class: 'facts' }, sg.facts.map(f => h('div', { class: 'fact' }, h('div', { class: 'fig', 'aria-hidden': 'true' }, f.figure), h('p', null, f.text)))),
+    h('p', { class: 'closing' }, sg.closing)));
+
+  // 1.3 Stakeholders: parties to the case
+  app.appendChild(h('section', { class: 'section' },
+    kicker('1.3 Stakeholders'),
+    h('h2', { class: 'h-section' }, 'Parties to the case'),
+    h('div', { class: 'grid4 grid-head', 'aria-hidden': 'true' }, h('span', null, 'Stakeholder'), h('span', null, 'What they want'), h('span', null, 'What they risk'), h('span', null, 'Indicators that track their concerns')),
+    C.stakeholders.map(s => h('div', { class: 'grid4 grid-row' },
+      h('span', null, h('span', { class: 'name' }, s.name), s.sub ? h('span', { class: 'sub' }, s.sub) : null),
+      h('span', null, s.want),
+      h('span', { class: 'it' }, s.risk),
+      h('span', { class: 'inds' }, s.indicators))),
+    h('p', { class: 'caption' }, C.stakeholderNote)));
+
+  // 1.4 Problem framing: tensions, each with a brief to try in the Simulator
+  app.appendChild(h('section', { class: 'tension-wrap' },
+    h('div', null, kicker('1.4 Problem framing'), h('h2', { class: 'h-section', style: { marginBottom: 0 } }, 'Core tensions the model must show')),
+    h('ol', { class: 'tensions' }, C.tensions.map((t, i) => {
+      const n = String(i + 1).padStart(2, '0');
+      return h('li', null, h('span', { class: 'n' }, n), h('span', null, t), h('a', { class: 'btn-tag', href: 'simulator.html#brief=' + (i + 1) }, 'Brief ' + n + ' →'));
+    }))));
+})();

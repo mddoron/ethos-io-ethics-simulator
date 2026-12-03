@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Model Works · Ethos.io</title>
+<meta name="description" content="Every rule, weight, source and limitation of the Ethos.io credit-scoring model, rendered from the same data the simulator uses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="kicker">IS 201 &middot; Technology and Society Ethics Simulator</span>
+      <span class="logo">Ethos<span class="io">.io</span><span class="sub"> / Credit Scoring</span></span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="simulator.html">Simulator</a>
+      <a href="model.html" aria-current="page">How the Model Works</a>
+      <a href="references.html">References, AI Use, and Contributions</a>
+    </nav>
+  </header>
+  <main class="site-main">
+    <div class="sheet" id="app">
+      <noscript><p class="noscript">This page builds its content with JavaScript. Please enable JavaScript to use the simulator.</p></noscript>
+    </div>
+    <footer class="site-footer">
+      <span id="disclaimer">The simulator illustrates ethical trade-offs. It does not predict real outcomes, and all weights are hypothetical judgments grounded in the evidence cited on Page 3.</span>
+      <span>Ethos.io &middot; IS 201 &middot; UP Open University &middot; <span id="spec-version">Design spec v0.7</span></span>
+    </footer>
+  </main>
+</div>
+<script src="js/model-data.js"></script>
+<script src="js/content-data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/explain.js"></script>
+<script src="js/model-page.js"></script>
+</body>
+</html>
