@@ -97,6 +97,9 @@ table.tr th, table.tr td { border: 1px solid var(--line); padding: 4px 6px; vert
 
 /* Page frames stay inside the viewport (invisible, click-through) so the browser keeps running their animations. */
 .frames { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; overflow: hidden; opacity: .01; pointer-events: none; z-index: -1; }
+/* Stack the frames at the top-left corner: frames laid out one under another fall below a short window, and
+   the browser then pauses their animations (the radar would never redraw). */
+body:not(.show-frames) .frames .test-frame { position: absolute; left: 0; top: 0; }
 body.show-frames .frames { position: static; width: auto; height: auto; overflow: visible; opacity: 1; pointer-events: auto; z-index: auto; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px 80px; }
 .test-frame { border: 1px solid var(--line); background: #fff; }
 body.show-frames .test-frame { transform: scale(.4); transform-origin: 0 0; margin-right: calc(-0.6 * 1366px); margin-bottom: -540px; }

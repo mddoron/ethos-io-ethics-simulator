@@ -1,6 +1,6 @@
 /**
  * tester/tests/references.tests.js — Page 4, References, AI Use, and Contributions (references.html):
- * every source in the §3.8 evidence register, the §7 AI-use log and who did what (§8.4).
+ * every source in the §3.8 evidence register, the §7 AI-use log and who did what (§8.5).
  */
 (function () {
   'use strict';
@@ -29,7 +29,7 @@
 
     S.evidence.forEach(e => tc({
       id: 'REF-' + e.id, title: e.id + ' · ' + e.cite.slice(0, 70) + (e.cite.length > 70 ? '…' : ''), ref: '§3.8 ' + e.id, covers: ['TC-22'],
-      steps: 'Read the ' + e.id + ' row.', expected: () => 'Citation, use, rules (' + (e.rules || 'none') + '), verified by ' + e.by + ', where, second check as in §3.8',
+      steps: 'Read the ' + e.id + ' row.', expected: () => 'Citation, use, rules (' + (e.rules || 'none') + '), verified by ' + e.by + ', where as in §3.8',
       run: async (ctx, t) => {
         const pg = await open(ctx), row = pg.doc.getElementById(e.id);
         if (!t.ok(e.id + ' row present', row)) return;
@@ -54,8 +54,8 @@
         const ver = txt(row.querySelector('.ver'));
         t.has('Verified by', ver, 'Verified by ' + e.by);
         U.has(t, 'Where verified', ver, e.where);
-        if (e.second && e.second !== '—') U.has(t, 'Second check', ver, 'Second check: ' + e.second);
-        const toVerify = U.tbd(e.by) || /\[TBD\]/.test(e.where);
+        const w = e.where.replace(/\[VERIFY[^\]]*\]/g, '').trim();  // a cell that is only a [VERIFY …] note has no pinpoint yet (E36)
+        const toVerify = U.tbd(e.by) || /\[TBD/.test(w) || !w;
         t.eq('TO VERIFY tag', toVerify ? 'shown' : 'not shown', cite.querySelector('.new') ? 'shown' : 'not shown');
         if (toVerify) t.warn(e.id + ' is not yet verified by a member (§3.8: “' + e.by + '”, “' + e.where + '”).');
         if (!/\(\d{4}[a-z]?\)|\(n\.d\.\)/.test(e.cite)) t.warn(e.id + ': citation has no APA-style (Year) — “' + e.cite.slice(0, 80) + '”.');
@@ -82,7 +82,7 @@
         });
       } });
 
-    tc({ id: 'REF-05', title: 'Who did what: every member, with contributions from the version log', ref: '§0 · §8.4 · F-R3', covers: ['TC-22'],
+    tc({ id: 'REF-05', title: 'Who did what: every member, with contributions from the version log', ref: '§0 · §8.5 · F-R3', covers: ['TC-22'],
       steps: 'Read the Who did what list.', expected: () => S.group.contentTeam.concat(S.group.devTeam).join(', '),
       run: async (ctx, t) => {
         const pg = await open(ctx), grid = pg.$('.who-grid');
@@ -91,7 +91,7 @@
         for (let i = 0; i < spans.length; i += 2) names.push({ n: txt(spans[i].firstChild), did: txt(spans[i + 1]) });
         t.eq('Members', S.group.contentTeam.concat(S.group.devTeam).join(' | '), names.map(n => n.n).join(' | '));
         names.forEach(n => {
-          if (n.did === '[TBD]') t.warn(n.n + ' has no entry in the §8.4 version log, so the page shows [TBD].');
+          if (n.did === '[TBD]') t.warn(n.n + ' has no entry in the §8.5 version log, so the page shows [TBD].');
           else (n.did.match(/v\d+(\.\d+)*/g) || []).forEach(v => t.ok(n.n + ' · ' + v + ' is in the version log', S.versionLog.some(x => 'v' + x.version === v)));
         });
       } });

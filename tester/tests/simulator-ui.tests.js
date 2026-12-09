@@ -117,6 +117,10 @@
         t.eq('Submit buttons', 0, pg.$$('button[type=submit], input[type=submit], form').length + Array.from(pg.doc.querySelectorAll('button')).filter(b => /^submit$/i.test(txt(b))).length);
         const D = S.decisions[0], o = D.options.find(x => x.key !== D.def), d = Object.assign({}, t0(), { [D.key]: o.key });
         const radarBefore = pg.$(SEL.radar).getAttribute('aria-label');
+        // The radar tweens with animation frames, which the browser pauses while this window is in the background.
+        // Ask the page for reduced motion (the site then draws the radar at once) so the check doesn't depend on that.
+        const mm = pg.win.matchMedia && pg.win.matchMedia.bind(pg.win);
+        pg.win.matchMedia = q => (/prefers-reduced-motion:\s*reduce/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : mm(q));
         click(radio(pg, D.key, o.key));
         verify(t, pg, d, 'Immediately after choosing ' + o.short);
         const want = S.indicators.map(i => i.short + ' ' + R.calc(d).scores[i.key]).join(', ');

@@ -86,6 +86,7 @@ Edited cells are highlighted, and hovering over one shows the spec value. Edits 
 ```
 tester/
   tests.html                 the runner page
+  index.html                 forwards /tester/ to tests.html
   css/tester.css
   lib/docx.js                reads .docx files in the browser (no libraries)
   lib/spec.js                turns the doc into data: decisions, rules, traces, §4.2 tests…
@@ -94,9 +95,9 @@ tester/
   lib/runner.js              runs cases, renders results, traceability, export
   lib/levers.js              on-the-fly spec overrides
   tests/*.tests.js           the test cases, one file per page or area
-  spec/design-spec.docx      the bundled spec (v0.7)
+  spec/design-spec.docx      the bundled spec (v0.7.1)
   spec/design-spec.docx.js   the same, embedded for file://
   tools/embed-spec.sh
 ```
 
-To test another build, change **Target site** (default `../0.7/`), for example to `../0.6/`. Page selectors for the Simulator are collected in `SEL` at the top of `tests/simulator-ui.tests.js`.
+To test another build, change **Target site** (default `../0.7.1/`), for example to `../0.7/` or `../0.6/`. Page selectors for the Simulator are collected in `SEL` at the top of `tests/simulator-ui.tests.js`.

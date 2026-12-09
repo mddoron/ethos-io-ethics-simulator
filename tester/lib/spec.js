@@ -1,7 +1,7 @@
 /**
  * tester/lib/spec.js — turns the design specification (.docx blocks from docx.js) into the SPEC object every
  * test case reads its expected values from. It is written independently of the site's own extractor
- * (0.7/tools/extract_from_docx.py), so a bug in the site's pipeline can't hide itself.
+ * (the site generator, 0.7/tools/extract_from_docx.py), so a bug in the site's pipeline can't hide itself.
  *
  * It never throws on a changed document: anything it can't find is recorded in spec.warnings and the tests
  * that need it report "Spec missing" instead of passing.
@@ -216,7 +216,7 @@
           if (t.startsWith('Evidence:')) c.ev = (t.match(/E\d{2}/g) || []).filter((x, i, a) => a.indexOf(x) === i);
           if (t.startsWith('Confidence:')) {
             const cm2 = /Confidence:\s*([ABC])\s*\(([^)]*)\)/.exec(t); c.conf = cm2 ? cm2[1] : ''; c.confName = cm2 ? cm2[2] : '';
-            const f = /·\s*(Legal (?:caution|note)):\s*(.+)\s*\((E\d{2})\)\s*$/.exec(t);
+            const f = /·\s*(Legal (?:caution|note)):\s*(.+)\s*\((E\d{2}(?:,\s*E\d{2})*)\)\s*$/.exec(t);
             c.flag = f ? { type: f[1], text: norm(f[2]), ev: f[3] } : null;
           }
         }
@@ -244,7 +244,7 @@
     S.evidence = body(evT).map(r => {
       const idc = cell(r[0]), use = cell(r[2]);
       const m = /^(.*?)\s*Rules?:\s*(.*?)(?:;\s*also\s+(.*?))?\.?$/.exec(use);
-      return { id: idc.split(' ')[0], isNew: /\(new\)/i.test(idc), cite: cell(r[1]), useFull: use, use: m ? m[1] : use, rules: m ? norm(m[2]).replace(/\.$/, '') : '', also: m ? norm(m[3] || '') : '', by: cell(r[3]), where: cell(r[4]), second: cell(r[5]) };
+      return { id: idc.split(' ')[0], isNew: /\(new\)/i.test(idc), cite: cell(r[1]), useFull: use, use: m ? m[1] : use, rules: m ? norm(m[2]).replace(/\.$/, '') : '', also: m ? norm(m[3] || '') : '', by: cell(r[3]), where: cell(r[4]) };
     });
     S.evid = id => S.evidence.find(e => e.id === id);
 
@@ -337,13 +337,19 @@
     // ---------- §7, §8 ----------
     S.aiUse = body(table(section('7. '), 'Tool', '§7 AI-use log')).map(r => ({ tool: cell(r[0]), task: cell(r[1]), verified: cell(r[2]) }));
     S.retired = body(table(section('8.3 ', true), 'ID', '§8.3 retired IDs')).map(r => ({ id: cell(r[0]), what: cell(r[1]), why: cell(r[2]) }));
-    S.versionLog = body(table(section('8.4 ', true), 'Version', '§8.4 version log')).map(r => ({ version: cell(r[0]), date: cell(r[1]), author: cell(r[2]), change: cell(r[3]) }));
+    const vlogH = (blocks.find(b => b.t === 'h' && /^8\.\d+ Version log/.test(norm(b.text))) || { text: '8.4 ' }).text; // §8.4 until v0.7.1, then §8.5
+    S.versionLog = body(table(section(norm(vlogH), true), 'Version', '§8.5 version log')).map(r => ({ version: cell(r[0]), date: cell(r[1]), author: cell(r[2]), change: cell(r[3]) }));
+    // The title block can lag behind the version log (v0.7.1 kept "v0.7" in its title): use the newer of the two.
+    const vkey = v => { const m = /^v?(\d+(?:\.\d+)*)$/.exec(String(v).trim()); return m ? m[1].split('.').map(Number) : null; };
+    const vcmp = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return 0; };
+    const newest = S.versionLog.map(x => x.version).filter(vkey).sort((a, b) => vcmp(vkey(a), vkey(b))).pop();
+    if (newest && vkey(S.version) && vcmp(vkey(newest), vkey(S.version)) > 0) S.version = 'v' + newest.replace(/^v/, '');
 
     // ---------- interface settings the spec leaves to the build (levers; see README) ----------
     S.ui = {
       // Noun used for each decision in the trade-off and hint sentences (§3.9 "changing [the decision]").
       nouns: { dataSources: 'the data used', modelType: 'the model type', explanation: 'the explanations', humanReview: 'human oversight', fairnessPolicy: 'the fairness safeguards', retraining: 'retraining and hosting', dataRetention: 'data retention', consentFlow: 'the consent flow' },
-      // "Take a brief" challenges (Proposal D). Not in the spec; thresholds as built in 0.7/js/ui-controller.js.
+      // "Take a brief" challenges (Proposal D). Not in the spec; thresholds as built in 0.7.1/js/ui-controller.js.
       briefs: [
         { title: 'Include without surveilling', t: 0, goals: [['access', 70], ['privacy', 50]] },
         { title: 'Predict well, stay explainable', t: 1, goals: [['viability', 65], ['accountability', 60]] },

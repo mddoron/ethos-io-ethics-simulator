@@ -60,7 +60,7 @@
       run: (ctx, t) => {
         const S = ctx.S, ids = new Set(S.evidence.map(e => e.id)), retired = S.retired.map(r => r.id);
         S.rules.concat(S.interactions).forEach(r => r.ev.forEach(e => t.ok(r.id + ' cites ' + e, ids.has(e))));
-        S.flagTable.forEach(f => t.ok(f.rule + ' flag cites ' + f.ev, ids.has(f.ev)));
+        S.flagTable.forEach(f => f.ev.split(/,\s*/).forEach(ev => t.ok(f.rule + ' flag cites ' + ev, ids.has(ev))));  // a flag may cite several sources (R20: E01, E37)
         retired.forEach(id => { t.ok(id + ' (retired) is not in the register', !ids.has(id)); t.ok(id + ' (retired) is not a rule or interaction', !S.rules.concat(S.interactions).some(r => r.id === id)); });
       } });
 
@@ -161,7 +161,7 @@
         const S = ctx.S, list = [];
         const scan = (where, s) => { if (U.tbd(s)) list.push(where); };
         Object.keys(S.group).forEach(k => scan('§0 ' + k, S.group[k]));
-        S.evidence.forEach(e => { scan(e.id + ' verified by', e.by); scan(e.id + ' section/page', e.where); scan(e.id + ' second check', e.second); });
+        S.evidence.forEach(e => { scan(e.id + ' verified by', e.by); scan(e.id + ' section/page', e.where); });
         S.aiUse.forEach((a, i) => { scan('§7 row ' + (i + 1) + ' tool', a.tool); scan('§7 row ' + (i + 1) + ' verified', a.verified); });
         list.forEach(w => t.warn('Open placeholder: ' + w));
         t.actual = list.length + ' open placeholders';

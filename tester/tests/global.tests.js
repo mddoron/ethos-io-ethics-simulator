@@ -96,7 +96,8 @@
       steps: 'Collect every same-site link on the four pages; fetch each page; check each #anchor exists (simulator #p= / #brief= are app links).', expected: 'No broken links',
       run: async (ctx, t) => {
         const links = new Set();
-        for (const p of PAGES) { const pg = await ctx.site.page(p); pg.$$('a[href]').map(a => a.getAttribute('href')).filter(h => !/^(https?:|mailto:)/.test(h)).forEach(h => links.add(h)); pg.close(); }
+        // A hash-only link (#section, as in the "On this page" bar) points into the page it sits on.
+        for (const p of PAGES) { const pg = await ctx.site.page(p); pg.$$('a[href]').map(a => a.getAttribute('href')).filter(h => !/^(https?:|mailto:)/.test(h)).map(h => (h.charAt(0) === '#' ? p + h : h)).forEach(h => links.add(h)); pg.close(); }
         const files = {};
         for (const h of links) {
           const f = h.split(/[?#]/)[0] || 'index.html';
