@@ -85,7 +85,10 @@
         const note = T.spec.siteText(S.stakeholderNote), shown = txt(pg.$('.section .caption'));
         const first = note.split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
         U.has(t, 'Note under the table (first sentence)', shown, first);
-        if (T.normCmp(shown) !== T.normCmp(note)) t.warn('The page shows only part of the §1.3 note. Not shown: “' + note.slice(first.length).trim() + '”');
+        // The panel shows only the note's first part, for readability; the rest (a build instruction) is left off on
+        // purpose. The team accepted this as-is on 12 Dec 2026 (v0.8), so it is recorded here, not warned about.
+        if (T.normCmp(shown) !== T.normCmp(note))
+          t.ok('Rest of the §1.3 note left off by design (team decision, 12 Dec 2026): “' + note.slice(first.length).trim().slice(0, 80) + '…”', T.normCmp(note).indexOf(T.normCmp(shown).replace(/\.$/, '')) === 0 || T.normCmp(shown).indexOf(T.normCmp(first).replace(/\.$/, '')) >= 0);
       } });
 
     tc({ id: 'HOME-07', title: 'Core tensions, each with a brief to try', ref: '§1.4 · F-H2', covers: ['TC-22'],

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethos.io study guide</title>
+<meta name="claude:search" content="A study guide for a computer ethics course project: ten topics, each summarised on its own and then traced into a rule-based credit-scoring ethics simulator, with self-check questions, a topic-by-decision map, a demo rehearsal panel that recomputes the simulator's scores, and a run-of-show planner for a 10 to 12 minute presentation video. Styled like a case file, with folder tabs on a paper sheet. Also: reviewer, exam notes, presentation planner, video outline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE everyday study for five teammates days from a deadline: calm, exact, a little ceremonial
+   IDEA the team's own case file (Ethos.io, "The Hearing"): a hearing-prep binder, one folder tab per topic
+   PICTURE a ruled exhibit, ten topics by eight decisions, each dot counting the rules that carry the topic
+   COLOUR desk #EDE7DA, paper #FBF9F4, ink #1D1F24, docket blue #2F55A4, stamp red #B3402B; night desk #141518
+   TYPE Spectral for text and titles, DM Mono for rule IDs, tabs and labels, as on the site
+   LAYOUT laptop: title beside the deadline docket, map full width; topics as two facing sheets; phone: one column, map as a list */
+:root{color-scheme:light dark;--desk:light-dark(#EDE7DA,#141518);--paper:light-dark(#FBF9F4,#1C1E22);--card:light-dark(#FFFEFB,#23262B);--ink:light-dark(#1D1F24,#ECE6DA);--muted:light-dark(#675F53,#A89F8F);--line:light-dark(#D9D1C0,#3A3D44);--line2:light-dark(#E2DACA,#2C2F35);--tint:light-dark(#F1ECE1,#262930);--blue:light-dark(#2F55A4,#8EA9E8);--bluet:light-dark(#EDF0F7,#1D2536);--red:light-dark(#B3402B,#EE8A72);--redt:light-dark(#F7EAE5,#36201B);--hl:light-dark(#F4EACB,#3A3322);--on:light-dark(#FFFFFF,#111317);--serif:'Spectral',Georgia,'Times New Roman',serif;--mono:'DM Mono',ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:2px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+h1{font:600 clamp(34px,4.6vw,50px)/1.05 var(--serif);letter-spacing:-.02em}
+h2{font:600 clamp(30px,3.6vw,40px)/1.06 var(--serif);letter-spacing:-.018em}
+h3{font:600 21px/1.25 var(--serif)}
+h4{font:600 17px/1.3 var(--serif);margin:20px 0 6px}
+p{margin:0 0 12px}
+code,.mono{font-family:var(--mono)}
+.lab{font:500 13px/1.35 var(--mono);color:var(--muted)}
+.muted{color:var(--muted)}
+.lede{font-size:21px;line-height:1.45;max-width:58ch;margin:12px 0 0}
+.scroll{overflow-x:auto}
+.topwrap{background:var(--desk)}
+@media(min-width:900px){.topwrap{position:sticky;top:0;z-index:20}html{scroll-padding-top:96px}}
+.top{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.brand{display:flex;flex-direction:column;gap:6px;padding-bottom:12px;text-decoration:none;color:inherit}
+.brand b{font:600 26px/1 var(--serif);letter-spacing:-.01em}
+.brand b span{color:var(--blue)}
+.brand b i{font-weight:400;color:var(--muted)}
+.tabs{display:flex;gap:4px;align-items:flex-end;margin-bottom:-1px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 15px;font:500 13px/1 var(--mono);border:1px solid var(--line);border-radius:7px 7px 0 0;background:var(--line2);color:var(--ink);text-decoration:none}
+.tabs a:hover{background:var(--tint)}
+.tabs a[aria-current=page]{background:var(--paper);border-bottom-color:var(--paper)}
+main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,3.4vw,44px)}
+footer{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 40px;font-size:13px;line-height:1.55;color:var(--muted)}
+footer p{max-width:110ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+.prog{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px;font:500 13px/1.4 var(--mono);color:var(--muted)}
+.prog b{color:var(--ink);font-weight:500}
+.docket{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:14px 16px}
+.docket ol{list-style:none;margin:8px 0 10px;padding:0}
+.docket li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px dashed var(--line);line-height:1.4}
+.docket li:first-child{border-top:0}
+.docket .dd{font:500 13px/1.6 var(--mono);white-space:nowrap}
+.docket .rel{display:block;font:500 13px/1.4 var(--mono);color:var(--muted)}
+.docket li.now .dd,.docket li.now .rel{color:var(--blue)}
+.docket li.past{color:var(--muted)}
+.warn{margin:0;padding:10px 12px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:6px;background:var(--redt);line-height:1.45}
+.exhibit{margin:28px 0 0}
+.exhibit figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;align-items:baseline;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.map{width:100%;border-collapse:collapse}
+.map th,.map td{border-bottom:1px solid var(--line);padding:0;text-align:center;vertical-align:middle}
+.map thead th{padding:10px 2px 8px;font:500 13px/1.25 var(--mono);color:var(--muted);vertical-align:bottom}
+.map thead th span{display:block;color:var(--ink)}
+.map tbody th{text-align:left;padding:0 8px 0 0;font-weight:500;white-space:nowrap}
+.map tbody th a{display:flex;align-items:center;gap:10px;min-height:42px;color:var(--ink);text-decoration:none}
+.map td a{display:grid;place-items:center;min-height:42px;text-decoration:none}
+.map tbody tr:hover{background:var(--tint)}
+.map .sep{border-left:1px solid var(--line)}
+.tn{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid var(--ink);border-radius:50%;font:500 13px/1 var(--mono);flex:none}
+.done .tn{background:var(--ink);color:var(--paper)}
+.dot{display:grid;place-items:center;border-radius:50%;background:var(--blue);color:var(--on);font:500 13px/1 var(--mono)}
+.dot.s1{width:22px;height:22px}
+.dot.s2{width:28px;height:28px}
+.dot.s3{width:34px;height:34px}
+.mk{display:inline-block;width:15px;height:15px;transform:rotate(45deg);border:2px solid var(--red);background:var(--redt)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0;font-size:13px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.maplist{display:none;list-style:none;margin:0;padding:0}
+.maplist a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+@media(max-width:640px){.map{display:none}.maplist{display:block}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:500 13px/1 var(--mono);padding:5px 7px;border-radius:5px;background:var(--bluet);color:var(--blue);white-space:nowrap}
+.chip.r{background:var(--redt);color:var(--red)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:4px 26px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.how h3{font-size:19px;margin-bottom:4px}
+.how p{margin-bottom:8px}
+.note{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.55;max-width:80ch}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.ttabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin:-4px 0 24px}
+.ttabs a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;font-size:15px;border:1px solid transparent;border-bottom:0;border-radius:7px 7px 0 0;color:var(--muted);text-decoration:none}
+.ttabs a b{font:500 13px/1 var(--mono)}
+.ttabs a:hover{color:var(--ink)}
+.ttabs a[aria-current=page]{border-color:var(--line);background:var(--card);color:var(--ink);margin-bottom:-1px}
+.ttabs a.done::after{content:"✓";color:var(--blue)}
+.th{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:end}
+@media(max-width:760px){.th{grid-template-columns:minmax(0,1fr)}}
+.src{margin:8px 0 0;color:var(--muted)}
+.tctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.segc{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.segc button{min-height:44px;padding:0 14px;border:0;background:none;white-space:nowrap}
+.segc button+button{border-left:1px solid var(--line)}
+.segc button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.btn:hover{background:var(--tint)}
+.btn[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.stamp{display:inline-block;font:700 17px/1 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:2px solid var(--red);border-radius:6px;padding:7px 10px 6px;transform:rotate(-7deg)}
+.stamp.new{animation:thump .28s ease-out}
+@keyframes thump{from{opacity:0;transform:rotate(-7deg) scale(1.7)}to{opacity:1;transform:rotate(-7deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.stamp.new{animation:none}}
+.big{font:italic 400 21px/1.45 var(--serif);margin:18px 0 22px;max-width:72ch}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.pair[data-mode=own],.pair[data-mode=proj]{grid-template-columns:minmax(0,1fr)}
+.pair[data-mode=own] .proj,.pair[data-mode=proj] .own{display:none}
+@media(max-width:980px){.pair{grid-template-columns:minmax(0,1fr)}}
+.side{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:clamp(16px,2.4vw,26px)}
+.side.proj{background:var(--bluet);border-color:color-mix(in srgb,var(--blue) 28%,var(--line))}
+.side>h3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.ideas{margin:0}
+.ideas dt{font-weight:600;margin-top:12px}
+.ideas dt:first-child{margin-top:0}
+.ideas dd{margin:2px 0 0}
+.tbl{width:100%;border-collapse:collapse;margin:16px 0 4px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+.tbl thead th{font:500 13px/1.3 var(--mono);color:var(--muted);border-bottom:2px solid var(--ink)}
+.tbl td:first-child{font-weight:500}
+.rem{list-style:none;padding:12px 14px;margin:16px 0 0;background:var(--hl);border-radius:8px}
+.rem li+li{margin-top:6px}
+.reads{padding-left:20px;margin:0;overflow-wrap:anywhere}
+.reads li{margin:4px 0}
+.nums{padding-left:20px;margin:0}
+.nums li{margin:7px 0}
+.rules{list-style:none;margin:0;padding:0}
+.rules li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px solid var(--line)}
+.rid{font:500 13px/1.7 var(--mono);color:var(--blue)}
+.rules small{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.fxs{grid-column:2;display:flex;flex-wrap:wrap;gap:4px}
+.fx{font:500 13px/1 var(--mono);padding:4px 6px;border-radius:4px;white-space:nowrap}
+.fx.up{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.fx.dn{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.linkbtn{margin-top:8px;min-height:44px;padding:0;border:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.cam{margin-top:18px;padding:12px 14px;border:1px dashed var(--ink);border-radius:8px}
+.cam b{display:block;font:500 13px/1.4 var(--mono)}
+.duties{list-style:none;margin:8px 0 0;padding:0}
+.duties li{padding:4px 0}
+.duties b{font:500 13px/1 var(--mono);color:var(--blue);margin-right:8px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:12px;border-top:1px solid var(--line)}
+.pn a{display:inline-flex;align-items:center;min-height:44px}
+.qs{margin-top:22px;display:grid;gap:14px}
+.q{border-top:1px solid var(--line);padding-top:12px}
+.qq{font-weight:500}
+.qk{display:block;font:500 13px/1.5 var(--mono);color:var(--muted)}
+.qo{display:grid;gap:6px}
+.qo button{text-align:left;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);line-height:1.4}
+.qo button:hover{border-color:var(--ink)}
+.qo button.ok{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 13%,var(--paper))}
+.qo button.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 11%,var(--paper))}
+.qw{margin:8px 0 0}
+.qw b{margin-right:4px}
+.qw.ok b{color:var(--blue)}
+.qw.no b{color:var(--red)}
+.qbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:18px 0 6px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.qbar label{display:grid;gap:4px;font:500 13px/1.3 var(--mono);color:var(--muted)}
+.qscore{font:500 17px/1.3 var(--mono);margin-left:auto}
+select{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.reqs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:16px 0 0}
+.reqs li{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.blockh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;margin-top:34px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.rosbar{position:relative;display:flex;height:76px;margin-top:14px;border:1px solid var(--ink);border-radius:6px;background:var(--card);overflow:hidden}
+.zone{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--blue) 16%,transparent) 0 6px,transparent 6px 12px);border-left:2px solid var(--blue);border-right:2px solid var(--blue)}
+.blk{position:relative;z-index:1;flex:none;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 10px;border-right:2px solid var(--paper);overflow:hidden;white-space:nowrap;transition:width .25s ease}
+.blk b{font:500 13px/1.3 var(--mono)}
+.blk span{font-size:13px;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+.blk.c{background:color-mix(in srgb,var(--blue) 24%,var(--card))}
+.blk.d{background:color-mix(in srgb,var(--red) 22%,var(--card))}
+.blk.m{background:var(--hl)}
+@media(prefers-reduced-motion:reduce){.blk{transition:none}}
+.axis{position:relative;height:24px;font:500 13px/1 var(--mono);color:var(--muted)}
+.axis span{position:absolute;top:7px;transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+.rosstat{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0}
+.okc{color:var(--blue)}
+.bad{color:var(--red)}
+.segctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:1060px){.segctl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.segctl{grid-template-columns:minmax(0,1fr)}}
+.sc{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--card)}
+.sc h4{margin:0}
+.step{display:flex;align-items:center;gap:8px;margin:8px 0 10px}
+.step button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font:500 17px/1 var(--mono)}
+.step output{font:500 17px/1 var(--mono);min-width:3.4em;text-align:center}
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.who button{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:var(--paper)}
+.who button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rowbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.copybox{width:100%;min-height:150px;margin-top:10px;padding:10px;font:500 13px/1.5 var(--mono);border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.segcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:900px){.segcards{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px}
+.card ol,.card ul{padding-left:20px;margin:0}
+.card li{margin:5px 0}
+.labgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;margin-top:16px;align-items:start}
+@media(max-width:920px){.labgrid{grid-template-columns:minmax(0,1fr)}}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:left}
+.presets button b{font:500 13px/1 var(--mono);margin-right:6px}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.decs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media(max-width:520px){.decs{grid-template-columns:minmax(0,1fr)}}
+.decs label{display:grid;gap:4px;font:500 13px/1.3 var(--mono);color:var(--muted)}
+.decs select{width:100%}
+.labout{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:7.6em minmax(0,1fr) 3.4em;gap:10px;align-items:center}
+.bt{position:relative;height:16px;background:var(--tint);border-radius:3px}
+.bf{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--muted)}
+.bf.High{background:var(--blue)}
+.bf.Low{background:var(--red)}
+.b50{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px dotted var(--ink)}
+.bv{font:500 17px/1 var(--mono);text-align:right;white-space:nowrap}
+.capn{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.lens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+@media(max-width:420px){.lens{grid-template-columns:minmax(0,1fr)}}
+.lens div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--paper)}
+.lens b{display:block;font:500 13px/1.4 var(--mono);color:var(--muted)}
+.trade{margin-top:12px;padding:12px 14px;background:var(--hl);border-radius:8px}
+.fired{list-style:none;padding:0;margin:6px 0 0}
+.fired li{padding:7px 0;border-top:1px solid var(--line)}
+.qa details{border-top:1px solid var(--line)}
+.qa summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}
+.qa details p{margin:0 0 14px;max-width:85ch}
+.checks{list-style:none;margin:12px 0 0;padding:0}
+.checks label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.checks input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--blue)}
+.checks .when{font:500 13px/1.8 var(--mono);color:var(--muted);white-space:nowrap}
+.checks input:checked+span{color:var(--muted);text-decoration:line-through}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font:500 13px/1.4 var(--mono);color:var(--muted)}.bar{grid-template-columns:6.6em minmax(0,1fr) 3em}}
+</style>
+</head>
+<body>
+<div class="topwrap">
+<header class="top">
+  <a class="brand" href="#map"><span class="lab">IS 201 · Computer Ethics · Final project</span><b>Ethos<span>.io</span> <i>/ Study guide</i></b></a>
+  <nav class="tabs" aria-label="Views">
+    <a href="#map" data-v="map">Map</a>
+    <a href="#topic-0" data-v="topic" id="navTopic">Topics</a>
+    <a href="#video" data-v="video">Video</a>
+    <a href="#quiz" data-v="quiz">Self-test</a>
+  </nav>
+</header>
+</div>
+<main>
+<div class="sheet">
+
+<section id="v-map" class="view" aria-labelledby="h-map">
+  <div class="hero">
+    <div>
+      <h1 id="h-map">Ten topics, one simulator</h1>
+      <p class="lede">Study each IS 201 topic on its own, then see exactly where it lives in Ethos.io, and how to say it on camera.</p>
+      <div class="prog" id="prog"></div>
+      <div class="how">
+        <div><h3>On its own</h3><p>The course reading, condensed: key ideas, one table, two lines to remember and two self-check questions.</p></div>
+        <div><h3>In Ethos.io</h3><p>Where the topic moves a score: the rules that carry it, the numbers to know, and its moment in the video.</p></div>
+        <div><h3>Video and self-test</h3><p>Plan the run of show, rehearse the demo with the model’s real numbers, and test yourself on all 40 questions.</p></div>
+      </div>
+      <p class="note muted">The course guide lists Topics 0 to 9, so the tenth topic is Topic 0, Course Familiarization; there is no Topic 10. Topics 7 to 9 have no course page (topic7.html to topic10.html returned 404 on 11 Dec 2026). Doc Rein’s email, as quoted in spec §1.7, says these are explored through the project, so their notes come from the course guide and the literature the team cited in spec §1.7.4.</p>
+    </div>
+    <aside class="docket" aria-labelledby="h-dk">
+      <h3 id="h-dk">Docket</h3>
+      <ol id="docket"></ol>
+      <p class="warn">Two deadlines are on record: the brief’s 20 Dec and the course guide’s 12 Dec (“Deadline of Final Reports and Presentation”). Spec §6 says to confirm with Doc Rein; until then, plan for the earlier one.</p>
+    </aside>
+  </div>
+  <figure class="exhibit">
+    <figcaption><h3>Where each topic changes a score</h3><span class="lab">Exhibit · model v0.8</span></figcaption>
+    <div class="scroll"><table class="map" id="map"></table></div>
+    <ul class="maplist" id="maplist"></ul>
+    <p class="legend"><span><i class="dot s1" aria-hidden="true">2</i> rules and interaction cells tagged with the topic, from the concept tags on all 22 rules and 10 cells (spec §3.6.1, §3.7.1)</span><span><i class="mk" aria-hidden="true"></i> shapes the lens readings, legal flags, site, tests or video, with no rule tag</span></p>
+  </figure>
+</section>
+
+<section id="v-topic" class="view" hidden>
+  <nav class="ttabs" id="ttabs" aria-label="Topics"></nav>
+  <div id="topic"></div>
+</section>
+
+<section id="v-video" class="view" hidden aria-labelledby="h-video">
+  <h2 id="h-video">The 10–12 minute walkthrough</h2>
+  <p class="lede">Four segments in the brief’s order, every member on camera. Plan who says what, rehearse the demo with the model’s real numbers, and tick off production.</p>
+  <ul class="reqs" aria-label="Requirements from the brief, as quoted in spec §4.3 and §5">
+    <li>10:00 to 12:00 on YouTube, Public or Unlisted</li>
+    <li>Four segments in the brief’s order</li>
+    <li>Every member speaks and appears on camera</li>
+    <li>One interaction explained</li>
+    <li>Demo contrasts decisions</li>
+    <li>Embedded on Home; plays in a private window (TC-21)</li>
+  </ul>
+
+  <div class="blockh"><h3>Run of show</h3><span class="lab">Spec §5 timings · ± steps of 15 s</span></div>
+  <div class="rosbar" id="rosbar" role="img" aria-label="Planned segment lengths against the 10 to 12 minute target"></div>
+  <div class="axis" id="axis" aria-hidden="true"></div>
+  <p class="rosstat" id="rosstat"></p>
+  <div class="segctl" id="segctl"></div>
+  <div class="rowbtn"><button class="btn" id="planReset" type="button">Reset to the spec plan</button><button class="btn" id="planCopy" type="button">Copy plan</button><span class="lab" id="copyMsg" role="status"></span></div>
+  <textarea class="copybox" id="copyBox" readonly hidden aria-label="Plan text to copy"></textarea>
+
+  <div class="blockh"><h3>Segment by segment</h3><span class="lab">What to show, what to say, which topics to name</span></div>
+  <div class="segcards" id="segcards"></div>
+
+  <div class="blockh"><h3>Demo rehearsal</h3><span class="lab">Same rules as the live Simulator, model v0.8</span></div>
+  <p>Load a preset or change a decision, then say the numbers exactly as they appear here. The live site is at <a href="https://mddoron.github.io/ethos-io-ethics-simulator/0.8/simulator.html">mddoron.github.io/ethos-io-ethics-simulator/0.8</a>.</p>
+  <div class="labgrid">
+    <div>
+      <div class="presets" id="presets"></div>
+      <div class="decs" id="decs"></div>
+    </div>
+    <div class="labout" id="labout" aria-live="polite"></div>
+  </div>
+
+  <div class="blockh"><h3>Questions to rehearse</h3><span class="lab">Answer out loud, then open</span></div>
+  <div class="qa" id="qa"></div>
+
+  <div class="blockh"><h3>Production checklist</h3><span class="lab">Saved in this browser only</span></div>
+  <ul class="checks" id="checks"></ul>
+</section>
+
+<section id="v-quiz" class="view" hidden aria-labelledby="h-quiz">
+  <h2 id="h-quiz">Self-test</h2>
+  <p class="lede">Forty questions: two on each topic by itself, two on how it shows up in Ethos.io. Answers are saved in this browser only.</p>
+  <div class="qbar">
+    <label for="qt">Topic<select id="qt"></select></label>
+    <label for="qk">Kind<select id="qk"><option value="">Both kinds</option><option value="own">On its own</option><option value="proj">In Ethos.io</option></select></label>
+    <button class="btn" id="qreset" type="button">Clear these answers</button>
+    <span class="qscore" id="qscore"></span>
+  </div>
+  <div class="qs" id="qlist"></div>
+</section>
+
+</div>
+</main>
+<footer>
+  <p>Team study guide for Ethos.io (IS 201 Computer Ethics, UP Open University). Not an official course page. Topics 0 to 6 are condensed from Dr. Reinald Adrian Pugoy’s course guide and topic pages, linked on each topic; Topics 7 to 9 come from the course guide and the sources in the design spec. Every model number is computed in this page from the v0.8 model data, the same file the live site runs. Prepared with Claude (Anthropic) on 11 December 2026; add it to the spec’s §7 AI-use log.</p>
+</footer>
+<script type="application/json" id="model">{"ind":[{"k":"access","id":"I1","s":"Access","l":"Credit Access for Thin-File Applicants","dim":"Equity and Social Justice"},{"k":"fairness","id":"I2","s":"Fairness","l":"Fairness Across Groups","dim":"Equity and Social Justice"},{"k":"accountability","id":"I3","s":"Accountability","l":"Accountability and Transparency","dim":"Technology Governance and Responsible Innovation"},{"k":"privacy","id":"I4","s":"Privacy","l":"Privacy and Data Rights","dim":"Privacy, Data and Digital Rights"},{"k":"sustainability","id":"I5","s":"Sustainability","l":"Computing Sustainability","dim":"Computing and Sustainability (environmental and social)"},{"k":"viability","id":"I6","s":"Viability","l":"Lender Viability","dim":"Other: economic sustainability and professional responsibility"},{"k":"security","id":"I7","s":"Security","l":"Data Security Exposure","dim":"Cybersecurity"}],"dec":[{"id":"D1","k":"dataSources","l":"Data used to score applicants","n":"the data used","def":"bureauOnly","o":[{"k":"bureauOnly","s":"Bureau only","l":"CIC / bureau data only"},{"k":"altFinancial","s":"+ Financial data","l":"Bureau + e-wallet and utility payments"},{"k":"altBehavioral","s":"+ Behavioral data","l":"Bureau + phone metadata and social data"}]},{"id":"D2","k":"modelType","l":"Type of model","n":"the model type","def":"scorecard","o":[{"k":"scorecard","s":"Scorecard","l":"Interpretable scorecard"},{"k":"ensemble","s":"Ensemble","l":"Gradient-boosted ensemble"},{"k":"deep","s":"Deep learning","l":"Large deep-learning model"}]},{"id":"D3","k":"explanation","l":"Explanations produced (for applicants and reviewers)","n":"the explanations","def":"reasonCodes","o":[{"k":"none","s":"No reasons","l":"No reasons produced"},{"k":"reasonCodes","s":"Reason codes","l":"Top reasons"},{"k":"recourse","s":"Recourse","l":"Reasons + recourse"}]},{"id":"D4","k":"humanReview","l":"Human oversight","n":"human oversight","def":"none","o":[{"k":"none","s":"Fully automated","l":"Fully automated"},{"k":"borderline","s":"Borderline review","l":"Borderline review"},{"k":"appeals","s":"Appeals for all","l":"Appeals for all"}]},{"id":"D5","k":"fairnessPolicy","l":"Fairness and governance safeguards","n":"the fairness safeguards","def":"accuracyOnly","o":[{"k":"accuracyOnly","s":"Accuracy only","l":"Accuracy only"},{"k":"audit","s":"Yearly audit","l":"Impact assessment + yearly audit"},{"k":"constrained","s":"Constrained training","l":"Impact assessment + fairness constraint + quarterly audit"}]},{"id":"D6","k":"retraining","l":"Retraining and hosting","n":"retraining and hosting","def":"quarterlyGreen","o":[{"k":"quarterlyGreen","s":"Quarterly · cloud","l":"Quarterly · renewable-matched cloud (abroad)"},{"k":"weeklyGreen","s":"Weekly · cloud","l":"Weekly · renewable-matched cloud (abroad)"},{"k":"weeklyGrid","s":"Weekly · on-premise","l":"Weekly · on-premise (Philippine grid)"}]},{"id":"D7","k":"dataRetention","l":"How long applicant data is kept","n":"data retention","def":"minimal","o":[{"k":"minimal","s":"Delete after 5 years","l":"Deleted 5 years after the loan closes"},{"k":"indefinite","s":"Keep indefinitely","l":"Kept indefinitely for future training"}]},{"id":"D8","k":"consentFlow","l":"How consent is collected","n":"the consent flow","def":"bundled","o":[{"k":"bundled","s":"Bundled consent","l":"Bundled consent"},{"k":"granular","s":"Granular opt-in","l":"Granular opt-in"}]}],"rules":[{"id":"R01","d":"dataSources","o":"bureauOnly","fx":{"access":-15,"accountability":5,"privacy":10,"sustainability":5,"viability":-5,"security":5},"c":"A","t":"CIC / bureau data only","tp":[[2,"Justice and fairness"],[3,"Data minimization"],[4,"Confidentiality (CIA triad)"]],"f":null},{"id":"R02","d":"dataSources","o":"altFinancial","fx":{"access":10,"fairness":5,"privacy":-10,"viability":5,"security":-5},"c":"A","t":"Bureau + e-wallet and utility payments","tp":[[2,"Utilitarianism and justice"],[3,"Consent, legitimate purpose, proportionality"],[7,"Digital divide"]],"f":null},{"id":"R03","d":"dataSources","o":"altBehavioral","fx":{"access":15,"fairness":-10,"accountability":-10,"privacy":-25,"sustainability":-5,"security":-10},"c":"A","t":"Bureau + phone metadata and social data","tp":[[2,"Justice and fairness"],[3,"Privacy, proportionality, profiling"],[5,"Algorithmic bias, transparency"],[7,"Digital divide (inclusion vs surveillance)"]],"f":{"y":"Legal caution","x":"NPC Circular 20-01, as amended by Circular 2022-02, limits what personal data lending apps may collect; phone contact lists are off-limits."}},{"id":"R04","d":"modelType","o":"scorecard","fx":{"access":-5,"accountability":10,"sustainability":5},"c":"B","t":"Interpretable scorecard","tp":[[5,"Explainability, transparency, responsible AI"],[9,"Green AI"]],"f":null},{"id":"R05","d":"modelType","o":"ensemble","fx":{"access":5,"accountability":-5,"viability":5},"c":"B","t":"Gradient-boosted ensemble","tp":[[5,"Algorithmic decision-making, explainability"],[9,"Green AI"]],"f":null},{"id":"R06","d":"modelType","o":"deep","fx":{"access":10,"fairness":-5,"accountability":-10,"privacy":-5,"sustainability":-10,"viability":10},"c":"B","t":"Large deep-learning model","tp":[[2,"Justice and fairness"],[3,"Data privacy"],[5,"Bias, explainability, responsible AI"],[9,"Green AI"]],"f":null},{"id":"R07","d":"explanation","o":"none","fx":{"fairness":-5,"accountability":-15,"viability":5},"c":"A","t":"No reasons produced","tp":[[2,"Duties, rights, justice"],[5,"Transparency, explainability, accountability"]],"f":null},{"id":"R08","d":"explanation","o":"reasonCodes","fx":{"accountability":10},"c":"A","t":"Top reasons","tp":[[5,"Transparency, explainability, accountability"]],"f":null},{"id":"R09","d":"explanation","o":"recourse","fx":{"access":5,"accountability":15,"viability":-5},"c":"B","t":"Reasons + recourse","tp":[[2,"Duties and rights"],[5,"Explainability, accountability"]],"f":null},{"id":"R10","d":"humanReview","o":"none","fx":{"fairness":-10,"accountability":-15,"viability":10},"c":"B","t":"Fully automated","tp":[[2,"Duties and rights, justice"],[5,"Overreliance, human oversight, accountability (4IR automation)"]],"f":null},{"id":"R11","d":"humanReview","o":"borderline","fx":{"access":10,"fairness":5,"accountability":5,"security":-5},"c":"B","t":"Borderline review","tp":[[2,"Justice and fairness"],[4,"Privileged access as a position of trust"],[5,"Human oversight (5IR)"]],"f":null},{"id":"R12","d":"humanReview","o":"appeals","fx":{"access":5,"fairness":10,"accountability":15,"sustainability":-5,"viability":-10,"security":-5},"c":"B","t":"Appeals for all","tp":[[1,"Workplace stress and workload"],[2,"Duties and rights, justice"],[4,"Privileged access, shared responsibility"],[5,"Human oversight, accountability, social sustainability"]],"f":null},{"id":"R13","d":"fairnessPolicy","o":"accuracyOnly","fx":{"fairness":-15,"accountability":-5,"viability":5},"c":"A","t":"Accuracy only","tp":[[2,"Justice, ACM Code (avoid harm; be fair)"],[5,"Bias, fairness"],[7,"Equality vs equity"]],"f":null},{"id":"R14","d":"fairnessPolicy","o":"audit","fx":{"fairness":5,"accountability":10,"privacy":-5},"c":"B","t":"Impact assessment + yearly audit","tp":[[2,"Virtue ethics, SE Code (Public, Judgment)"],[5,"Fairness, accountability"],[6,"Testing and documentation"],[8,"Anticipation and responsiveness, Collingridge dilemma"]],"f":null},{"id":"R15","d":"fairnessPolicy","o":"constrained","fx":{"access":5,"fairness":20,"accountability":10,"privacy":-5,"sustainability":-5,"viability":-10},"c":"B","t":"Impact assessment + fairness constraint + quarterly audit","tp":[[2,"Justice, ACM 1.4, SE Code (Public)"],[5,"Fairness and non-discrimination"],[7,"Equality vs equity"],[8,"Anticipation"]],"f":null},{"id":"R16","d":"retraining","o":"quarterlyGreen","fx":{"access":-5,"privacy":-5,"sustainability":15,"viability":-10,"security":5},"c":"B","t":"Quarterly · renewable-matched cloud (abroad)","tp":[[2,"ACM 1.1 (sustainability)"],[3,"Cross-border data and accountability"],[4,"Shared responsibility"],[9,"Carbon intensity, Green AI"]],"f":{"y":"Legal note","x":"The lender stays accountable for applicant data processed abroad (Data Privacy Act Sec. 21)."}},{"id":"R22","d":"retraining","o":"weeklyGreen","fx":{"access":5,"privacy":-5,"sustainability":5,"security":5},"c":"B","t":"Weekly · renewable-matched cloud (abroad)","tp":[[3,"Cross-border data and accountability"],[4,"Shared responsibility"],[9,"Carbon intensity, Green AI"]],"f":{"y":"Legal note","x":"The lender stays accountable for applicant data processed abroad (Data Privacy Act Sec. 21)."}},{"id":"R17","d":"retraining","o":"weeklyGrid","fx":{"access":5,"sustainability":-15,"viability":5},"c":"B","t":"Weekly · on-premise (Philippine grid)","tp":[[2,"Consequentialism"],[5,"Sustainability (4IR optimization)"],[9,"Carbon intensity of electricity"]],"f":null},{"id":"R18","d":"dataRetention","o":"minimal","fx":{"privacy":10,"sustainability":5,"security":10},"c":"A","t":"Deleted 5 years after the loan closes","tp":[[3,"Data minimization, storage limitation"],[4,"Confidentiality, duty of care"],[6,"Privacy by design"]],"f":null},{"id":"R19","d":"dataRetention","o":"indefinite","fx":{"privacy":-10,"sustainability":-5,"viability":5,"security":-15},"c":"A","t":"Kept indefinitely for future training","tp":[[2,"Consequences vs duties"],[3,"Storage limitation, secondary use"],[4,"Confidentiality, duty of care"]],"f":{"y":"Legal caution","x":"The Data Privacy Act limits retention to what the purpose needs (Sec. 11(e)); keeping data indefinitely for future training needs its own lawful basis."}},{"id":"R20","d":"consentFlow","o":"bundled","fx":{"accountability":-5,"privacy":-5,"viability":5},"c":"A","t":"Bundled consent","tp":[[2,"Duties and rights (autonomy)"],[3,"Meaningful consent"],[6,"Dark patterns (forced action), privacy by design"]],"f":{"y":"Legal caution","x":"Consent under the Data Privacy Act must be freely given, specific and informed (Sec. 3(b)); NPC Circular No. 2023-04 Sec. 4(B)–(C) prohibits bundling non-essential uses as a condition of service and bans blanket consent."}},{"id":"R21","d":"consentFlow","o":"granular","fx":{"accountability":5,"privacy":5,"viability":-5},"c":"A","t":"Granular opt-in","tp":[[2,"Duties and rights (autonomy)"],[3,"Meaningful consent, data-subject rights"],[6,"Privacy by design, avoiding dark patterns"]],"f":null}],"xs":[{"id":"X1","p":"D1 × D3","w":{"dataSources":["altBehavioral"],"explanation":["none"]},"fx":{"accountability":-10,"privacy":-5},"c":"B","t":"Behavioral data × no reasons","tp":[[2,"Duties and rights"],[3,"Transparency, profiling"],[5,"Explainability, accountability"]]},{"id":"X2","p":"D2 × D3","w":{"modelType":["deep"],"explanation":["recourse"]},"fx":{"accountability":-10},"c":"B","t":"Deep model × recourse","tp":[[2,"Professional responsibility"],[5,"Explainability, AI safety"]]},{"id":"X4","p":"D2 × D4","w":{"humanReview":["appeals"],"modelType":["deep"]},"fx":{"accountability":-5,"viability":-10},"c":"C","t":"Appeals × deep model","tp":[[1,"Workload"],[2,"Professional judgment"],[5,"Human oversight, explainability"],[8,"Accountability as answerability"]]},{"id":"X5a","p":"D2 × D6","w":{"modelType":["deep"],"retraining":["weeklyGrid"]},"fx":{"sustainability":-15},"c":"B","t":"Deep model × weekly on-premise (grid)","tp":[[2,"Avoiding harm to society and the environment"],[5,"Sustainable AI"],[9,"Carbon intensity, Green AI"]]},{"id":"X5b","p":"D2 × D6","w":{"modelType":["deep"],"retraining":["weeklyGreen"]},"fx":{"sustainability":-5},"c":"C","t":"Deep model × weekly cloud (renewable)","tp":[[9,"Operational vs embodied impact"]]},{"id":"X6a","p":"D3 × D4","w":{"humanReview":["borderline"],"explanation":["none"]},"fx":{"accountability":-10},"c":"B","t":"Borderline review × no reasons","tp":[[1,"De-skilling and reliance on automation"],[2,"Professional judgment"],[5,"Automation bias, overreliance, rubber stamp"],[8,"Accountability as answerability"]]},{"id":"X6b","p":"D3 × D4","w":{"humanReview":["appeals"],"explanation":["recourse"]},"fx":{"fairness":5,"accountability":5},"c":"C","t":"Appeals × recourse","tp":[[2,"Duties and rights (contestability)"],[5,"Explainability, human oversight"],[7,"Procedural justice"]]},{"id":"X7","p":"D1 × D7","w":{"dataSources":["altBehavioral"],"dataRetention":["indefinite"]},"fx":{"privacy":-5,"security":-10},"c":"C","t":"Behavioral data × indefinite retention","tp":[[3,"Data minimization, storage limitation"],[4,"Confidentiality, duty of care"],[6,"Privacy by design"]]},{"id":"X8a","p":"D1 × D8","w":{"dataSources":["altFinancial","altBehavioral"],"consentFlow":["bundled"]},"fx":{"accountability":-5,"privacy":-10,"security":-5},"c":"A","t":"Alternative data × bundled consent","tp":[[3,"Meaningful consent"],[6,"Dark patterns (forced action)"]]},{"id":"X8b","p":"D1 × D8","w":{"dataSources":["altFinancial","altBehavioral"],"consentFlow":["granular"]},"fx":{"access":-5,"accountability":5,"privacy":5,"viability":-5,"security":5},"c":"B","t":"Alternative data × granular opt-in","tp":[[2,"Autonomy"],[3,"Data-subject rights"],[6,"Privacy by design"]]}],"sen":{"dataSources.bureauOnly":"Established borrowers keep fast approvals; thin-file applicants are mostly declined, but no extra personal data is taken from anyone.","dataSources.altFinancial":"Thin-file applicants with e-wallet or utility records gain a way in, at the cost of sharing payment data; people with no digital records gain nothing.","dataSources.altBehavioral":"The most thin-file applicants get assessed, but every applicant's phone and social life becomes credit data. Data providers profit; applicants carry the surveillance.","modelType.scorecard":"Applicants and regulators can follow every decision; some creditworthy thin-file applicants are missed, and the environment carries the lightest load.","modelType.ensemble":"The lender and applicants get somewhat better predictions; officers and applicants find decisions harder to follow.","modelType.deep":"The lender gains predictive power; applicants lose clear reasons, developers carry more professional risk, and grid-dependent communities absorb more energy use.","explanation.none":"The lender saves the cost of explanations; declined applicants can't find or fix errors, and reviewers see only a score.","explanation.reasonCodes":"Declined applicants and reviewers see the main reasons, so errors can be spotted; the lender carries the cost of producing them.","explanation.recourse":"Declined applicants learn what would change the result; the lender pays for personalized guidance and support.","humanReview.none":"The lender saves staff costs and decides instantly; wrongly declined applicants have no one to ask, and no person answers to regulators.","humanReview.borderline":"Borderline thin-file applicants get a second look; credit officers take on reviews and access to more sensitive files.","humanReview.appeals":"Every declined applicant can reach a person; credit officers carry heavy workloads, and more staff can see sensitive files.","fairnessPolicy.accuracyOnly":"Shareholders avoid audit costs; rural, low-income and women applicants may absorb hidden bias that no one measures.","fairnessPolicy.audit":"Regulators and the public see yearly evidence on gaps; applicants' group data (sex, location, income) is used for a new purpose.","fairnessPolicy.constrained":"Disadvantaged groups get more equal treatment; the lender gives up some margin, and group data is used directly in training.","retraining.quarterlyGreen":"Communities avoid most of the energy burden; applicants' data is processed abroad, and new borrowers wait longer to be recognized.","retraining.weeklyGreen":"New borrowers are recognized sooner and emissions stay low; data is still processed abroad, and more hardware is used.","retraining.weeklyGrid":"Data stays in the Philippines and new borrowers are recognized sooner; grid-dependent communities absorb the emissions of weekly training.","dataRetention.minimal":"Past applicants are protected from long-term exposure; the lender loses older histories it could learn from.","dataRetention.indefinite":"The lender builds a long history for future models; every past applicant stays exposed to breaches and reuse.","consentFlow.bundled":"The lender gets easy onboarding and marketing data; applicants must accept every use to get a loan.","consentFlow.granular":"Applicants choose what to share; the lender runs a consent system and loses some data.","X1":"Applicants judged on phone and social data can't see how it was used, so they can't challenge wrong inferences.","X2":"Applicants may follow advice that doesn't actually change the deep model's decision.","X4":"Reviewers struggle to reconstruct opaque decisions; appeals cost the lender more and protect applicants less.","X5a":"Grid-dependent communities absorb the emissions of retraining a large model every week.","X5b":"Renewable power limits emissions, but weekly deep-model training still uses much more hardware.","X6a":"Officers rubber-stamp scores they can't question; borderline applicants get a review in name only.","X6b":"Applicants know what to contest and reviewers know what to check, so wrongful declines are corrected more often.","X7":"Every applicant's phone and social data stays exposed indefinitely; one breach could reveal years of personal life.","X8a":"Applicants must hand over alternative data to get any loan; data providers gain, applicants lose control.","X8b":"Applicants choose which alternative data to share; those who decline are scored on thinner records."},"duties":[{"id":"V1","x":"Check for unfair bias (ACM 1.4, 2.5)","t":{"dec":"fairnessPolicy","not":["accuracyOnly"]}},{"id":"V2","x":"Explain decisions honestly (ACM 1.3)","t":{"dec":"explanation","not":["none"]}},{"id":"V3","x":"Keep a person answerable (ACM 1.2; SE Code 1)","t":{"dec":"humanReview","not":["none"]}},{"id":"V4","x":"Collect and keep only what is needed (ACM 1.6)","t":{"all":[{"dec":"dataSources","not":["altBehavioral"]},{"dec":"dataRetention","is":["minimal"]}]}},{"id":"V5","x":"Ask for real consent (ACM 1.6; Topic 6)","t":{"dec":"consentFlow","is":["granular"]}},{"id":"V6","x":"Limit environmental harm (ACM 1.1)","t":{"dec":"retraining","not":["weeklyGrid"]}}],"presets":[{"k":"T0","n":"Minimum-compliance plan","g":"Starting policy (Reset)","d":{"dataSources":"bureauOnly","modelType":"scorecard","explanation":"reasonCodes","humanReview":"none","fairnessPolicy":"accuracyOnly","retraining":"quarterlyGreen","dataRetention":"minimal","consentFlow":"bundled"}},{"k":"T1","n":"Automate for growth","g":"4IR · Optimize","d":{"dataSources":"altBehavioral","modelType":"deep","explanation":"none","humanReview":"none","fairnessPolicy":"accuracyOnly","retraining":"weeklyGrid","dataRetention":"indefinite","consentFlow":"bundled"}},{"k":"T2","n":"Cautious traditional","g":"Control case (no interactions)","d":{"dataSources":"bureauOnly","modelType":"scorecard","explanation":"reasonCodes","humanReview":"borderline","fairnessPolicy":"audit","retraining":"quarterlyGreen","dataRetention":"minimal","consentFlow":"bundled"}},{"k":"T3","n":"Responsible inclusion","g":"5IR · Human-centered","d":{"dataSources":"altFinancial","modelType":"ensemble","explanation":"recourse","humanReview":"appeals","fairnessPolicy":"constrained","retraining":"quarterlyGreen","dataRetention":"minimal","consentFlow":"granular"}},{"k":"T4","n":"Deep model with full recourse","g":"Stress test (five interactions)","d":{"dataSources":"altFinancial","modelType":"deep","explanation":"recourse","humanReview":"appeals","fairnessPolicy":"audit","retraining":"weeklyGreen","dataRetention":"minimal","consentFlow":"bundled"}},{"k":"T5","n":"Most balanced","g":"Found by the model check (highest lowest score)","d":{"dataSources":"bureauOnly","modelType":"ensemble","explanation":"reasonCodes","humanReview":"borderline","fairnessPolicy":"audit","retraining":"weeklyGreen","dataRetention":"minimal","consentFlow":"bundled"}}],"ev":[{"id":"E01","c":"Republic Act No. 10173 (2012), Data Privacy Act of 2012"},{"id":"E02","c":"National Privacy Commission (2020). NPC Circular No. 20-01, as amended by NPC Circular No. 2022-02 (2022)"},{"id":"E03","c":"Republic Act No. 9510 (2008), Credit Information System Act"},{"id":"E04","c":"Republic Act No. 11765 (2022), Financial Products and Services Consumer Protection Act; BSP Circular No. 1160 (2022)"},{"id":"E05","c":"Regulation (EU) 2024/1689 (2024) (EU AI Act)"},{"id":"E06","c":"ACM Code of Ethics and Professional Conduct (2018)"},{"id":"E07","c":"Barocas, S., & Selbst, A. D. (2016). Big data's disparate impact. California Law Review, 104(3), 671–732"},{"id":"E08","c":"Hurley, M., & Adebayo, J. (2016). Credit scoring in the era of big data. Yale Journal of Law and Technology, 18, 148–216"},{"id":"E09","c":"Fuster, A., Goldsmith-Pinkham, P., Ramadorai, T., & Walther, A. (2022). Predictably unequal? The effects of machine learning on credit markets. Journal of Finance, 77(1), 5–47"},{"id":"E10","c":"Rudin, C. (2019). Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence, 1, 206–215"},{"id":"E11","c":"Strubell, E., Ganesh, A., & McCallum, A. (2019). Energy and policy considerations for deep learning in NLP. Proceedings of the 57th Annual Meeting of the ACL, 3645–3650"},{"id":"E12","c":"Blattner, L., & Nelson, S. (2021). How costly is noise? Data and disparities in consumer credit (working paper, arXiv:2105.07554)"},{"id":"E13","c":"Pugoy, R. A. (2026). IS 201 Topics 1–6 [Course materials]. University of the Philippines Open University"},{"id":"E14","c":"ACM/IEEE-CS (1999). Software Engineering Code of Ethics and Professional Practice"},{"id":"E15","c":"UNESCO (2021). Recommendation on the Ethics of Artificial Intelligence"},{"id":"E16","c":"Tabassi, E. (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0) (NIST AI 100-1). NIST"},{"id":"E18","c":"Republic Act No. 9160 (2001), Anti-Money Laundering Act, as amended by RA 9194"},{"id":"E19","c":"Green, B. (2022). The flaws of policies requiring human oversight of government algorithms. Computer Law & Security Review, 45, 105681. https://doi.org/10.1016/j.clsr.2022.105681"},{"id":"E20","c":"Hardt, M., Price, E., & Srebro, N. (2016). Equality of opportunity in supervised learning. Advances in Neural Information Processing Systems, 29"},{"id":"E21","c":"Schwartz, R., Dodge, J., Smith, N. A., & Etzioni, O. (2020). Green AI. Communications of the ACM, 63(12), 54–63. https://doi.org/10.1145/3381831"},{"id":"E22","c":"Patterson, D., Gonzalez, J., Le, Q., et al. (2021). Carbon emissions and large neural network training. arXiv. https://doi.org/10.48550/arxiv.2104.10350"},{"id":"E23","c":"Ustun, B., Spangher, A., & Liu, Y. (2019). Actionable recourse in linear classification. Proceedings of the Conference on Fairness, Accountability, and Transparency, 10–19. https://doi.org/10.1145/3287560.3287566"},{"id":"E24","c":"Andrus, M., Spitzer, E., Brown, J., & Xiang, A. (2021). \"What we can't measure, we can't understand\": Challenges to demographic data procurement in the pursuit of fairness. Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency, 249–260"},{"id":"E25","c":"Stilgoe, J., Owen, R., & Macnaghten, P. (2013). Developing a framework for responsible innovation. Research Policy, 42(9), 1568–1580. https://doi.org/10.1016/j.respol.2013.05.008"},{"id":"E26","c":"Collingridge, D. (1980). The social control of technology. Frances Pinter"},{"id":"E27","c":"Rawls, J. (1999). A theory of justice (Rev. ed.). Harvard University Press"},{"id":"E28","c":"Crenshaw, K. (1989). Demarginalizing the intersection of race and sex: A Black feminist critique of antidiscrimination doctrine, feminist theory and antiracist politics. University of Chicago Legal Forum, 1989(1), 139–167"},{"id":"E29","c":"Demirgüç-Kunt, A., Klapper, L., Singer, D., & Ansar, S. (2022). The Global Findex Database 2021: Financial inclusion, digital payments, and resilience in the age of COVID-19. World Bank"},{"id":"E30","c":"Berg, T., Burg, V., Gombović, A., & Puri, M. (2020). On the rise of FinTechs: Credit scoring using digital footprints. The Review of Financial Studies, 33(7), 2845–2897"},{"id":"E31","c":"Bovens, M. (2007). Analysing and assessing accountability: A conceptual framework. European Law Journal, 13(4), 447–468"},{"id":"E32","c":"World Commission on Environment and Development. (1987). Our common future. Oxford University Press"},{"id":"E33","c":"National Privacy Commission. (2016). NPC Circular No. 16-03: Personal data breach management. https://privacy.gov.ph/wp-content/uploads/2022/01/sgd-npc-circular-16-03-personal-data-breach-management.pdf"},{"id":"E34","c":"Department of Energy (Philippines). (2026). 2025 power statistics. https://doe.gov.ph/data-and-prices/energy-statistics/electric-power-industry/2025-power-statistics"},{"id":"E35","c":"National Privacy Commission. (2019). NPC shuts down 26 online lending companies [Press release]. https://privacy.gov.ph/?p=10952"},{"id":"E36","c":"BusinessWorld. (2026). Financial account ownership among Filipinos at 50% — BSP. https://www.bworldonline.com/editors-picks/2026/04/17/743500/financial-account-ownership-among-filipinos-at-50-bsp/"},{"id":"E37","c":"National Privacy Commission. (2023, November 7). NPC Circular No. 2023-04: Guidelines on consent. https://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf"}],"src":"Credit Scoring Ethics Simulator – Design Specification v0.8"}</script>
+<script>
+{
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const M = JSON.parse($('#model').textContent);
+const K = M.ind.map(i => i.k);
+
+/* ---------- saved state (one viewer's conveniences) ---------- */
+const KEY = 'is201sg.v1';
+let ST = {};
+try { ST = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { ST = {}; }
+if (!ST || typeof ST !== 'object') ST = {};
+ST.studied = Array.isArray(ST.studied) ? ST.studied.filter(n => n >= 0 && n <= 9) : [];
+ST.quiz = ST.quiz && typeof ST.quiz === 'object' ? ST.quiz : {};
+ST.checks = ST.checks && typeof ST.checks === 'object' ? ST.checks : {};
+if (['both', 'own', 'proj'].indexOf(ST.mode) < 0) ST.mode = 'both';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { /* storage off: keep working */ } };
+
+/* ---------- the engine, as js/engine.js and js/explain.js compute it (spec §3.5, §3.9) ---------- */
+const dec = k => M.dec.find(d => d.k === k);
+const opt = (dk, ok) => dec(dk).o.find(o => o.k === ok);
+const ind = k => M.ind.find(i => i.k === k);
+const band = v => v >= 70 ? 'High' : v >= 40 ? 'Moderate' : 'Low';
+const sg = v => (v > 0 ? '+' : '−') + Math.abs(v);
+const asList = v => Array.isArray(v) ? v : [v];
+const fires = (x, d) => Object.keys(x.w).every(k => asList(x.w[k]).indexOf(d[k]) >= 0);
+function calc(d) {
+  const raw = {}; K.forEach(k => { raw[k] = 50; });
+  const fired = [];
+  M.rules.forEach(r => { if (d[r.d] === r.o) Object.keys(r.fx).forEach(k => { raw[k] += r.fx[k]; }); });
+  M.xs.forEach(x => { if (fires(x, d)) { fired.push(x); Object.keys(x.fx).forEach(k => { raw[k] += x.fx[k]; }); } });
+  const s = {}; K.forEach(k => { s[k] = Math.max(0, Math.min(100, raw[k])); });
+  return { s, raw, fired };
+}
+const meets = (t, d) => t.all ? t.all.every(u => meets(u, d)) : t.not ? t.not.indexOf(d[t.dec]) < 0 : t.is.indexOf(d[t.dec]) >= 0;
+const flags = d => M.rules.filter(r => d[r.d] === r.o && r.f).map(r => ({ id: r.id, o: opt(r.d, r.o).s, y: r.f.y, x: r.f.x }));
+function lenses(d, s) {
+  const avg = Math.round(K.reduce((t, k) => t + s[k], 0) / K.length);
+  const fails = [];
+  if (s.privacy < 40) fails.push('Privacy ' + s.privacy + ' < 40');
+  if (s.accountability < 40) fails.push('Accountability ' + s.accountability + ' < 40');
+  flags(d).filter(f => f.y === 'Legal caution').forEach(f => fails.push('legal caution: ' + f.o));
+  const js = ['access', 'fairness', 'privacy'];
+  let j = js[0]; js.forEach(k => { if (s[k] < s[j]) j = k; });
+  const met = M.duties.filter(x => meets(x.t, d));
+  return { avg, fails, j, met, vb: met.length >= 5 ? 'Strong' : met.length >= 3 ? 'Partial' : 'Weak' };
+}
+function tradeoff(d, s) {
+  let max = K[0], min = K[0];
+  K.forEach(k => { if (s[k] > s[max]) max = k; if (s[k] < s[min]) min = k; });
+  let w = null;
+  M.rules.forEach(r => { if (d[r.d] === r.o && (r.fx[min] || 0) < 0 && (!w || r.fx[min] < w.fx[min])) w = r; });
+  let t = 'This setup is strongest on ' + ind(max).s + ' (' + s[max] + ') and weakest on ' + ind(min).s + ' (' + s[min] + ').';
+  if (w) {
+    const ups = K.filter(k => (w.fx[k] || 0) > 0).sort((a, b) => w.fx[b] - w.fx[a]);
+    t += ' Raising ' + ind(min).s + ' would mean changing ' + dec(w.d).n + ' (now “' + opt(w.d, w.o).s + '”)' + (ups.length ? ', which currently supports ' + ind(ups[0]).s + ' (+' + w.fx[ups[0]] + ').' : '.');
+  } else if (s[min] >= 50) t += ' Every indicator is at or above the midpoint of 50.';
+  else t += ' No single choice pulls ' + ind(min).s + ' down; the cost comes from interactions.';
+  return t;
+}
+const preset = k => M.presets.find(p => p.k === k);
+
+/* ---------- content: the ten topics ---------- */
+const COLS = [['D1', 'Data'], ['D2', 'Model'], ['D3', 'Reasons'], ['D4', 'Review'], ['D5', 'Fairness'], ['D6', 'Hosting'], ['D7', 'Retention'], ['D8', 'Consent']];
+const EXTRA = {
+  lens: { 1: 'Legal is not ethical: legal flags sit apart from the scores', 2: 'The four lens readings', 7: 'Justice lens: Rawls, judge by the worst-off', 8: 'Law as a floor: the minimum-compliance start and the legal flags' },
+  site: { 0: 'Page 4: APA references, AI-use declaration, who did what; the recorded video', 1: 'Frames the scenario on Home (Johnson, Moor)', 5: 'Presets named 4IR and 5IR; the simulator itself runs no AI', 6: 'Test plan, Page 3 limitations, inclusive design of the site' }
+};
+const T = [
+{ s: 'Course', t: 'Course Familiarization', ch: 'Chapter 1 · Week 1 · 14–20 Sep', src: ['Course guide', 'https://reinald-dp.github.io/is201/course-guide.html'],
+  big: 'IS 201 asks what we should do with technology, not only what it can do, and it grades reasoning you can justify, done with integrity and declared AI use.',
+  ideas: [
+    ['Five learning outcomes', 'Define ethics and its major theories; define computer ethics and why it matters; describe its philosophical challenges; analyze ethical problems in computing and IT; reflect on your own responsibilities as an IT professional and a member of online communities.'],
+    ['What Doc Rein expects', 'Learn independently (asynchronous, no spoon-feeding); uphold academic integrity; show academic maturity by analyzing, synthesizing and applying; think critically and justify your positions; stay respectful and professional.'],
+    ['Requirements', 'End-of-topic quizzes 10%, midterm report 25%, final report 25%, seminar presentation 40%. Each group records one seminar presentation from its midterm or final report; half the groups present at each seminar, and every member must contribute meaningfully.'],
+    ['Grades', '5.00 to 1.00 in steps of 0.25. 75–76 is 3.00, the minimum pass; below 75 is 5.00; a 2.00 GWA is needed for the MIS comprehensive exam; no EXT or 4.00.'],
+    ['AI usage policy', 'AI-positive: AI use is permitted and not penalized when it is ethical, transparent and consistent with the requirements. Outputs can be wrong or fabricated, so review, verify and integrate them; you stay fully responsible. Work that relies mainly on AI without substantial personal input is unacceptable. Document the tool, how you used it, and why.'],
+    ['Academic integrity', 'Cite every source in posts, reports and presentations, with an APA reference list. Plagiarism, fabrication and misrepresentation can fail the requirement or the course.'],
+    ['Submission and contact', 'Submit on MyPortal by the deadline; email submissions are refused and late or non-compliant work is not graded. Use the forums or official email with “IS 201” in the subject.']
+  ],
+  tbl: { h: ['AI use that passes', 'AI use that fails'], r: [['AI drafts; you check every claim and source, edit and integrate', 'AI output submitted with little personal input'], ['Tool, task and rationale documented', 'Undeclared AI use'], ['Each citation opened by a person', 'Citations taken on trust (Topic 5: hallucination)']] },
+  rem: ['Technology raises the question; your reasoning has to answer it.', 'Transparent, verified, owned: the three tests for AI use.'],
+  read: [['Course guide', 'https://reinald-dp.github.io/is201/course-guide.html']],
+  where: 'Topic 0 carries no scoring rule; it lives in the deliverables. Page 4, “References, AI Use, and Contributions”, carries three course-guide duties: the APA reference list (F-R1), the declaration of AI use with each tool, task and how its output was verified (F-R2, from spec §7), and who did what (F-R3).',
+  nums: ['Two deadlines on record: the brief says 20 Dec 2026, 11:59:59 PM (GMT+8); the course guide lists 12 Dec for final reports and presentation. Spec §6 says to confirm with Doc Rein.', 'The brief, as quoted in spec §5, weights presentation and demo at 15%; the course guide weights the seminar presentation at 40% of the course. Ask whether this video also counts as your seminar presentation.', '36 sources in the evidence register (E01 to E37; E17 retired), each opened by a named member (spec §3.8).'],
+  cam: [1, 'Say early that the simulator runs no AI: every score comes from fixed, published rules. Point viewers to Page 4 for the team’s declared AI use.'],
+  extra: 'Add this study guide, and any AI help with the video script, to the spec’s §7 AI-use log so Page 4 stays complete. For example: Claude (Anthropic) · study guide and video plan · checked against the course pages and the live Simulator by the member who presents each part.' },
+
+{ s: 'Foundations', t: 'Foundations of Computer Ethics', ch: 'Chapter 1 · Week 1 · 14–20 Sep', src: ['Topic 1 page', 'https://reinald-dp.github.io/is201/topic1.html'],
+  big: 'Technical capability alone does not decide what should be done: ask whether we should, who is affected and which values are at stake.',
+  ideas: [
+    ['Ethics', 'From the Greek ethos, custom or character. It asks how we ought to act, what right conduct is and what makes a good life: “ought”, not “possible”.'],
+    ['Morals, ethics, law', 'Morals are personal beliefs; ethics are the standards of a group, profession or society; law is made and enforced by government. They can disagree, and legal is not automatically ethical.'],
+    ['Integrity and dilemmas', 'Integrity is applying your principles consistently. A dilemma is a conflict between legitimate responsibilities, such as a release date against shipping a harmful bug.'],
+    ['Computer ethics', 'The ethical issues that come from developing and using computers and IT, and how professionals should decide about their professional and social consequences.'],
+    ['Five perspectives', 'Maner: problems aggravated, transformed or created by computers (applied ethics). Johnson: new forms of familiar problems. Moor: policy vacuums, conceptual muddles, and computers as logically malleable. Human values: effects on health, wealth, opportunity, freedom, democracy, knowledge, privacy, security and self-fulfillment. Gotterbarn: computer ethics as professional ethics.'],
+    ['Six major topics', 'The workplace (automation, de-skilling, stress), computer crime (logical security, trusted insiders), privacy and anonymity (control vs restricted access, privacy in public), intellectual property, professional responsibility (ACM and IEEE codes, conflicts of interest), and globalization (global information ethics).'],
+    ['Codes and the Ten Commandments', 'Codes help people recognize issues, guide decisions, set expectations, report wrongdoing and stay accountable, but only when leaders practise them. The Computer Ethics Institute’s Ten Commandments: do not harm, interfere, snoop, steal, bear false witness, use unpaid software, use resources without authorization or take others’ intellectual output; think about social consequences; act with consideration and respect.'],
+    ['Deciding', 'Define the problem, identify alternatives, choose, implement, evaluate. Ask what the problem is, who is affected, which values and standards apply, what could happen, and what is most responsible.']
+  ],
+  tbl: { h: ['', 'Basic meaning', 'Key question'], r: [['Morals', 'Personal beliefs about right and wrong', 'What do I believe is right?'], ['Ethics', 'Standards of a group, profession or society', 'What ought we to do?'], ['Law', 'Rules made and enforced by government', 'What are we allowed or required to do?']] },
+  rem: ['Maner: created. Johnson: re-formed. Moor: the vacuum.', 'Micah 6:8, as the reading applies it: do justly, love mercy, walk humbly.'],
+  read: [['Topic 1 page', 'https://reinald-dp.github.io/is201/topic1.html'], ['Ten Commandments of Computer Ethics', 'https://computerethics.institute/publications/ten-commandments-of-computer-ethics/'], ['Computer Ethics, Stanford Encyclopedia of Philosophy', 'https://plato.stanford.edu/archives/fall2005/entries/ethics-computer/']],
+  where: 'Topic 1 frames the scenario (spec §1.7.1). Johnson: unfair lending existed long before AI, and alternative data and machine learning give it a new form that is harder to detect. Moor: once phone and social data became available, it was unclear what should count as “credit data” (a conceptual muddle); NPC Circular 20-01 filled part of the policy vacuum only after the 2019 online-lending harms. Legal is not ethical: the starting policy is the legal minimum, privacy costs apply even to legal options, and legal flags sit apart from the scores. One Topic 1 issue is scored directly: the workplace, through reviewer workload and reliance on automation.',
+  nums: ['T0, the minimum-compliance plan, scores Access 25 and Fairness 25: legal, yet thin-file applicants are left out.', 'R12 Appeals for all costs Sustainability −5 for reviewer workload; X6a, borderline review with no reasons, costs Accountability −10 because reviewers defer to the score.', 'Globalization appears in hosting: the renewable cloud region is outside the Philippines, so R16 and R22 carry a Legal note (Data Privacy Act Sec. 21). The spec tags this Topic 3.'],
+  cam: [1, 'Open with the course’s question: not “can a lender score thin-file borrowers with AI?” but “should it, and how?” Then Moor’s policy vacuum: the 2019 NPC cases.'] },
+
+{ s: 'Frameworks', t: 'Ethical Frameworks and Professional Responsibility', ch: 'Chapter 1 · Weeks 2–3 · 21 Sep–4 Oct', src: ['Topic 2 page', 'https://reinald-dp.github.io/is201/topic2.html'],
+  big: 'Four lenses look at the same decision from different angles. They structure and justify judgment; they never hand you an automatic answer.',
+  ideas: [
+    ['Consequences', 'Consequentialism, such as utilitarianism: what will happen overall? Weigh benefits and harms, how likely and serious they are, and side effects. “It works on average” is not enough.'],
+    ['Duties and rights', 'Deontology: what are we obligated to do? Some acts are wrong even when they pay off. Meaningful consent, autonomy, and honesty about what a system can and cannot do.'],
+    ['Virtue and character', 'From Aristotle: what kind of professional should I be? Honesty, responsibility, integrity, the courage to raise concerns, care and competence.'],
+    ['Justice and fairness', 'How are benefits, risks and burdens distributed? Are some groups harmed more, are similar cases treated alike, are vulnerable people put at greater risk?'],
+    ['No automatic answers', 'The same case reads differently through each lens, as in deploying with a known defect or the at-risk-student system. Frameworks show what matters and help you justify a decision.'],
+    ['Professional responsibility', 'Experts decide for people who cannot inspect the code or the algorithm, so expertise brings obligations to clients, employers, colleagues, users, the profession and society.'],
+    ['ACM Code', 'Contribute to society and human well-being (1.1), avoid harm (1.2), be honest and trustworthy (1.3), be fair and do not discriminate (1.4), respect the work behind new ideas (1.5), respect privacy (1.6), honor confidentiality (1.7); plus competence, quality, risk evaluation (2.5) and secure systems (2.9).'],
+    ['Software Engineering Code', 'Eight principles: Public, Client and Employer, Product, Judgment, Management, Profession, Colleagues, Self. Duties to clients and employers must stay consistent with the public interest; “my supervisor told me to” does not remove accountability.'],
+    ['When duties conflict', 'Raise concerns, document risks, escalate, recommend alternatives, or refuse to take part in a serious violation. Then justify it: facts, stakeholders, consequences, duties, character, fairness, codes, alternatives.']
+  ],
+  tbl: { h: ['Lens', 'Question', 'Typical computing check'], r: [['Consequences', 'What will happen overall?', 'Benefits vs harms, including side effects'], ['Duties and rights', 'What are we obligated to do?', 'Consent, privacy, honesty, refusal'], ['Virtue and character', 'What kind of professional should I be?', 'Integrity, courage, competence'], ['Justice and fairness', 'How are benefits and burdens distributed?', 'Who bears the errors and risks']] },
+  rem: ['Consequences: overall. Duties: obligated. Virtue: who I am. Justice: who carries it.', 'Codes turn ethics into practice; judgment still decides.'],
+  read: [['Topic 2 page', 'https://reinald-dp.github.io/is201/topic2.html'], ['ACM Code of Ethics and Professional Conduct', 'https://www.acm.org/code-of-ethics'], ['Software Engineering Code of Ethics', 'https://www.acm.org/code-of-ethics/software-engineering-code']],
+  where: 'The Ethical Frameworks lens changes what the Simulator shows, not just its wording (spec §1.6, §3.9). The same seven scores are read through all four lenses side by side, and they often disagree, which is the point. The virtue reading checks six duties drawn from the ACM and SE Codes, and the SE Code’s Public and Judgment principles justify the fairness safeguards (R14, R15).',
+  lens: true,
+  nums: ['T4, deep model with full recourse: Consequences 53 (Moderate) and Virtue 5 of 6 (Strong), yet Justice reads 20 (Privacy, Low) and Duties flags Privacy 20 &lt; 40 plus the bundled-consent legal caution.', 'T1: Average 27 (Low), Justice 0, Virtue 0 of 6. T3: Average 64, Duties met, Justice 50, Virtue 6 of 6.', 'Topic 2 tags 17 of the 22 rules and 7 of the 10 interaction cells: it runs through most of the model.'],
+  cam: [3, 'In the demo, stop on the lens readings and say why they disagree: four questions asked of the same seven scores.'] },
+
+{ s: 'Privacy', t: 'Privacy, Data, and Digital Rights', ch: 'Chapter 2 · Weeks 4–6 · 5–25 Oct', src: ['Topic 3 page', 'https://reinald-dp.github.io/is201/topic3.html'],
+  big: 'Just because technology lets us collect, monitor, copy or share something does not mean we should.',
+  ideas: [
+    ['Privacy is not secrecy', 'It is about appropriate boundaries. Sharing data for one purpose does not surrender every expectation about other uses.'],
+    ['Why digital privacy is different', 'Scale, speed, retention and combination: harmless pieces can be joined into a detailed picture of someone’s life. Privacy protects autonomy, protection from harm, freedom and trust.'],
+    ['Not absolute', 'The useful question is when collecting, accessing or using personal data is justified, and what limits apply. Intrusion should be necessary, appropriate and justified.'],
+    ['Data privacy vs data protection', 'Privacy asks whether data should be collected, used or shared at all; protection is the safeguards, such as access control, encryption and backups. Secure data can still be misused.'],
+    ['Minimization and consent', 'Collect only what a legitimate purpose needs. Consent counts when it is informed and genuine; a click on a long policy you must accept is not the same thing.'],
+    ['Data Privacy Act of 2012 (RA 10173)', 'Principles of transparency, legitimate purpose and proportionality; rights to be informed, to access and correct, to object, and to remedies. Consent is one lawful basis among several (contract, legal obligation, vital interests). Compliance does not settle the ethical question.'],
+    ['Surveillance and profiling', 'Ask about purpose, necessity, proportionality, transparency, access, retention and secondary use. Profiling turns inferences, possibly wrong and never disclosed, into judgments about a person.'],
+    ['Intellectual property', 'Copyright protects expression; patents protect technical solutions. Under RA 8293 a program is a literary work, protected from the moment it is written; fair use weighs purpose, nature, amount and market effect. Buying digital content usually buys a licence.'],
+    ['Attribution vs permission', 'Plagiarism is an academic and ethical question (whose work is this?); copyright is a legal one (may I use it this way?). Public code still has a licence: MIT and Apache are permissive, the GPL adds conditions on redistribution.']
+  ],
+  tbl: { h: ['', 'Asks', 'Example'], r: [['Data privacy', 'Should this data be collected, used or shared?', 'Reusing purchase histories to raise individual prices'], ['Data protection', 'Is the data safeguarded?', 'Encryption, MFA, access control'], ['Attribution', 'Whose work is this?', 'Citing a source avoids plagiarism'], ['Permission', 'May I use it this way?', 'A licence or fair use, not a citation']] },
+  rem: ['Necessary, proportionate, transparent: the DPA in three words.', 'A click is not consent; a citation is not permission.'],
+  read: [['Topic 3 page', 'https://reinald-dp.github.io/is201/topic3.html'], ['Data Privacy Act of 2012 (National Privacy Commission)', 'https://privacy.gov.ph/data-privacy-act/'], ['RA 8293, Intellectual Property Code', 'https://www.officialgazette.gov.ph/1997/06/06/republic-act-no-8293/']],
+  where: 'Data Privacy Act principles set the privacy cost of data sources (D1), retention (D7), consent (D8) and offshore hosting (D6). Privacy (I4) and Security (I7) are separate indicators because secure data can still be misused: Privacy is what is taken, with what consent and under whose jurisdiction; Security is the harm if data leaks or insiders misuse it.',
+  nums: ['R03 + Behavioral data costs Privacy −25 (Severe), the largest single weight in the model, with a Legal caution: NPC Circular 20-01 as amended puts phone contact lists off-limits.', 'X8, consent × data: with alternative data, bundled consent (X8a) costs Privacy −10; granular opt-in (X8b) adds +5, but applicants who decline are scored on thinner files (Access −5). With bureau-only data X8 does not fire.', 'T0 with granular instead of bundled consent: Accountability 50 → 60, Privacy 60 → 70, Viability 55 → 45, and the legal caution disappears (TC-25).', 'Privacy and Security correlate 0.80 across all 2,916 policies, yet hosting (D6) moves them in opposite directions, human review (D4) moves only Security, and D2 and D5 move only Privacy.'],
+  cam: [2, 'Explain X8 as your interaction: consent design matters most when there is optional data to consent to.'] },
+
+{ s: 'Security', t: 'Cybersecurity and Cyberethics', ch: 'Chapter 2 · Week 7 · 26 Oct–1 Nov', src: ['Topic 4 page', 'https://reinald-dp.github.io/is201/topic4.html'],
+  big: 'Cybersecurity protects people, not just computers, and technical capability is not ethical permission.',
+  ideas: [
+    ['Cybersecurity vs cyberethics', 'Cybersecurity asks how to protect systems; cyberethics asks what we ought, and ought not, do with the power to access, monitor and control them.'],
+    ['CIA triad', 'Confidentiality: only the authorized see it. Integrity: it stays accurate and unaltered. Availability: people can use it when they need it. Ransomware can hit all three.'],
+    ['Duty of care', 'Perfect security does not exist, but organizations must take reasonable measures against foreseeable harm. Attackers are responsible for attacks; an organization that ignored a known risk can share the blame.'],
+    ['Security is not the only value', 'A measure should be necessary, proportionate, transparent and respectful: logging suspicious traffic is not recording every keystroke.'],
+    ['Threats', 'Phishing, malware, ransomware and social engineering. Severity depends on the target: a hospital is not an entertainment site.'],
+    ['Cybercrime Prevention Act (RA 10175)', 'Illegal access and illegal interception, data interference, system interference, misuse of devices and cybersquatting; plus computer-related forgery, fraud and identity theft, and content-related offences.'],
+    ['The human element', 'People are not just “the weakest link”; responsibility is shared. Training, MFA, limited privileges and easy reporting are the organization’s part.'],
+    ['Positions of trust', 'Administrators, DBAs, developers and security staff hold privileged access for specific duties, never for curiosity.'],
+    ['By design, and after incidents', 'Build security in from design to operation: anticipate, don’t wait. After an incident, understand, limit, communicate and prevent recurrence; concealment stops people protecting themselves. Discovering a flaw is not permission to exploit it: stop, don’t test further, report.']
+  ],
+  tbl: { h: ['Failure of', 'Typical incident', 'Harm to people', 'RA 10175 offence'], r: [['Confidentiality', 'Records viewed without authorization', 'Privacy violations', 'Illegal access, illegal interception'], ['Integrity', 'A grade changed without authorization', 'Unfair or incorrect decisions', 'Data interference'], ['Availability', 'Portal flooded during enrollment', 'No access to essential services', 'System interference']] },
+  rem: ['“Can I access it?” is technical. “Should I?” is ethical.', 'Anticipate, don’t wait; disclose, don’t conceal.'],
+  read: [['Topic 4 page', 'https://reinald-dp.github.io/is201/topic4.html'], ['RA 10175, Cybercrime Prevention Act (Supreme Court E-Library)', 'https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/50264']],
+  where: 'I7 Data Security Exposure measures how limited the harm would be if applicant data were breached or misused by insiders: confidentiality, sized by how much sensitive data is kept, for how long and by how many people. Privileged access and shared responsibility set breach exposure (spec §1.6).',
+  nums: ['Human review widens privileged access: R11 Borderline review and R12 Appeals for all each cost Security −5.', 'Shared responsibility: renewable cloud hosting (R16, R22) adds Security +5 for provider-grade controls, while configuration stays the bank’s job.', 'Duty of care over time: deleting after 5 years (R18) is Security +10, keeping indefinitely (R19) −15, and behavioral data kept indefinitely (X7) a further −10: sensitivity × duration.', 'RA 10175 was retired from the evidence (E17): it defines breach offences but does not show that exposure grows with the data kept. The Data Privacy Act Sec. 20 and NPC Circular 16-03 (E33) replaced it.'],
+  cam: [4, 'On T1, read the X7 sentence: one breach could reveal years of applicants’ phone and social data (Security 10).'] },
+
+{ s: 'AI', t: 'Artificial Intelligence', ch: 'Chapter 2 · Weeks 8–9 · 2–15 Nov', src: ['Topic 5 page (AI Ethics)', 'https://reinald-dp.github.io/is201/topic5.html'],
+  big: 'AI assists; humans remain accountable. Ask what AI should be allowed to do, and who answers for the result.',
+  ideas: [
+    ['Can vs should', 'IS professionals select, implement, integrate, manage and evaluate AI systems, so their choices carry ethical weight even if they never train a model.'],
+    ['4IR vs 5IR', 'The Fourth Industrial Revolution centres on automation and optimization; the Fifth on human-centredness and sustainability, using technology to augment people and serve society.'],
+    ['What AI is, and is not', 'AI learns patterns from data to classify, predict, recommend or generate. LLMs predict likely tokens; fluent language is not human understanding. Computation is not consciousness, simulation is not experience, and talking about feelings is not feeling: there is no convincing evidence that current AI is sentient.'],
+    ['Four common risks', 'Hallucination (convincing but false output), bias and discrimination (from data, design or deployment), data privacy (sensitive data fed to tools without authorization) and overreliance (accepting outputs without judgment).'],
+    ['UNESCO’s principles (2021), as taught', 'Responsibility and accountability; human oversight and determination; awareness and literacy; fairness and non-discrimination; transparency and explainability; privacy and data protection; safety and security; sustainability.'],
+    ['Human oversight', 'Real authority to examine, question, intervene, override and reject. A person who approves everything is a rubber stamp, not oversight.'],
+    ['Transparency vs explainability', 'Transparency: people know AI is involved and what role it plays. Explainability: they can understand why it produced this result, and contest it.'],
+    ['Safety vs security', 'Safety prevents harm from errors or misuse; security protects systems and data from attack. The greater the potential harm, the stronger the safeguards.'],
+    ['Risks, principles, frameworks', 'Risks say what can go wrong, principles say what to examine, frameworks say how to reason. As taught: consequences with safety and sustainability; duties with accountability, oversight and privacy; virtue with literacy; justice with fairness and explainability.']
+  ],
+  tbl: { h: ['Risk', 'Closest principle'], r: [['Hallucination', 'Responsibility and accountability'], ['Bias and discrimination', 'Fairness and non-discrimination'], ['Data privacy issues', 'Right to privacy and data protection'], ['Overreliance', 'Human oversight and determination']] },
+  rem: ['AI assists. Humans remain accountable.', 'Convenience without competence creates ethical risk.'],
+  read: [['Topic 5 page', 'https://reinald-dp.github.io/is201/topic5.html'], ['UNESCO Recommendation on the Ethics of AI', 'https://unesdoc.unesco.org/ark:/48223/pf0000381137'], ['NIST AI Risk Management Framework', 'https://www.nist.gov/itl/ai-risk-management-framework']],
+  where: 'Bias, overreliance (the rubber stamp) and transparency vs explainability drive the model, review and explanation rules (D2 to D5). Every D3 option assumes transparency, so applicants know AI is used; the options vary explainability: no reasons, top reasons, or reasons plus recourse. The weight scale follows the safety principle: the size of the harm sets the weight. The simulator itself runs no AI; every score comes from published rules.',
+  nums: ['The presets carry the 4IR and 5IR names: T1 “Automate for growth · 4IR · Optimize” (Access 80, Viability 95, Accountability 0) against T3 “Responsible inclusion · 5IR · Human-centered” (Fairness 90, Accountability 100, Viability 15).', 'X6a, the rubber stamp: borderline review with no reasons costs Accountability −10, because reviewers see only a score and defer to it.', 'X2: recourse advice for a deep model comes from approximate post-hoc explanations, so it costs Accountability −10.', 'D5: Accuracy only (R13) costs Fairness −15; a fairness constraint (R15) adds Fairness +20, the only Major weight in the model.'],
+  cam: [2, 'If X6a is your interaction, name it: the rubber-stamp problem, review in name only.'] },
+
+{ s: 'Software', t: 'Software Development', ch: 'Chapter 2 · Week 10 · 16–22 Nov', src: ['Topic 6 page (Software Development Ethics)', 'https://reinald-dp.github.io/is201/topic6.html'],
+  big: '“It works” answers whether software can be deployed, not whether it should be.',
+  ideas: [
+    ['Everyone in the lifecycle', 'Analysts, project managers, admins and consultants make ethical choices when they set requirements, judge risks, protect data, assess quality or approve a release.'],
+    ['1 · Quality and reliability', 'Standards proportional to the consequences of failure: a rounding bug in a game is not one in a dosage calculator.'],
+    ['2 · Secure development', 'Secure coding, protected credentials, authentication and access control, updated dependencies, security testing, known vulnerabilities fixed.'],
+    ['3 · Privacy by design', 'Collect only what is needed, say why, limit access, set retention, protect sensitive data, give users control.'],
+    ['4 · Inclusive and ethical design', 'Accessibility, usability, device and bandwidth limits, language, culture and autonomy. Dark patterns manipulate, mislead or obstruct users.'],
+    ['5 · Testing, QA and deployment', 'Quality sets the bar; testing provides the evidence it was met. Weigh severity, likelihood and impact; use acceptance tests, staged rollout, monitoring and rollback.'],
+    ['6 · Maintenance', 'Technical debt becomes an ethical problem when known risks are left to grow.'],
+    ['7 · Code reuse and IP', 'Respect licences and attribution, vet dependencies, review AI-generated code. The developer remains responsible for code in the system, whatever its source.'],
+    ['8 · Transparency and documentation', 'Never misrepresent capabilities, test results, security status, progress, defects or risks; document decisions and limits.'],
+    ['Codes and conflicts', 'ACM Code and SE Code: duties reach beyond whoever pays. Deadlines against testing, clients against users, cost against accessibility, data against privacy, instructions against judgment.']
+  ],
+  tbl: { h: ['Dark pattern', 'Example'], r: [['Obstruction', 'Cancelling is made needlessly hard'], ['Sneaking', 'Charges or key facts are hidden'], ['Interface interference', 'One choice is prominent, the others obscured'], ['Forced action', 'Unneeded data or actions are required to get the service'], ['False urgency', 'Fake countdowns or scarcity']] },
+  rem: ['Quality sets the bar; testing proves it.', 'The developer remains responsible, whoever wrote the code.'],
+  read: [['Topic 6 page', 'https://reinald-dp.github.io/is201/topic6.html'], ['NIST Secure Software Development Framework (SP 800-218)', 'https://csrc.nist.gov/pubs/sp/800/218/final'], ['OWASP Developer Guide: secure development', 'https://devguide.owasp.org/en/02-foundations/02-secure-development/']],
+  where: 'Privacy by design and dark patterns shape the consent flow (D8). Bundled consent is the forced-action dark pattern: one “I agree” covers every use, and you cannot apply without it. The course’s testing, documentation and inclusive-design ideas also guide how the team built and checked the site (spec §1.7.3, framing only).',
+  nums: ['R20 Bundled consent: Accountability −5, Privacy −5, Viability +5, plus a Legal caution (Data Privacy Act Sec. 3(b); NPC Circular 2023-04 Sec. 4(B)–(C)). Every preset except T3 uses it.', 'The test plan, TC-01 to TC-25 with TC-05b and TC-12b, runs on the tester page; BUG-01 was found by TC-17 and TC-18 and fixed in commit 2c6542f. TC-20 to TC-22 still need a person; TC-22 is set for 18 Dec.', 'TC-13 shows there is no silver bullet: 0 of 2,916 policies reach 60 on all seven indicators.', 'Page 3 documents every assumption, limitation and missing perspective, and each rule card shows its evidence and A/B/C confidence.'],
+  cam: [3, 'With T0 or T5 on screen, point at the Legal caution on Bundled consent and name the dark pattern: forced action.'] },
+
+{ s: 'Equity', t: 'Equity and Social Justice', ch: 'Chapter 3 · Week 11 · 23–29 Nov', src: null, ev: ['E27', 'E20', 'E07', 'E28', 'E29', 'E30', 'E36'],
+  big: 'Ask who gets the benefits and who carries the errors, and judge a system by how its worst-off fare.',
+  ideas: [
+    ['Equality vs equity', 'Equality applies the same rule to everyone; equity adjusts for unequal starting points so that people with the same merit get the same chance. In machine learning, “equal opportunity” asks that qualified people in every group be approved at the same rate (Hardt, Price and Srebro, 2016).'],
+    ['Distributive vs procedural justice', 'Distributive: who ends up with the benefits, burdens and errors. Procedural: whether the process is fair, so people can learn the reasons, question them and appeal.'],
+    ['Rawls’ difference principle', 'Social and economic inequalities are acceptable only if they work to the greatest benefit of the least advantaged (Rawls, 1999). As a decision rule this is maximin: choose the arrangement whose worst outcome is best.'],
+    ['Digital (data) divide', 'Devices, connectivity, accounts and digital skills are unevenly spread, so systems built on digital footprints see only the people who leave them (World Bank Global Findex 2021; Berg et al., 2020). In the Philippines only 50% of adults had a formal account in 2025, down from 56% in 2021 (BSP survey, via BusinessWorld, 2026).'],
+    ['Proxy discrimination', 'Neutral-looking variables such as location or phone behaviour can stand in for protected traits, so a model can discriminate without intent and without any protected attribute in the data (Barocas and Selbst, 2016).'],
+    ['Intersectionality', 'Disadvantage compounds where identities meet: separate checks for “women” and “rural” can both pass while rural women fare worst (Crenshaw, 1989).'],
+    ['Inclusion is not automatically good', 'More credit can mean over-indebtedness, and inclusion can be bought with surveillance. Exclusion, meanwhile, can push people to costlier informal lenders.'],
+    ['Links back', 'Topic 2’s justice lens, Topic 5’s fairness and non-discrimination, Topic 6’s inclusive design and Topic 1’s workplace effects.']
+  ],
+  tbl: { h: ['Concept', 'Question it asks of a lender'], r: [['Distributive justice', 'Who gets the loans, and who absorbs the mistakes?'], ['Procedural justice', 'Can a declined applicant learn why and contest it?'], ['Equality', 'Is everyone held to the same cutoff?'], ['Equity', 'Do qualified people in every group get the same chance?'], ['Maximin', 'How does the worst-off group fare?']] },
+  rem: ['Averages hide who carries the errors.', 'Equal rules on unequal footing can still be unfair.'],
+  where: 'Data choice (D1), human review (D4) and fairness safeguards (D5) change who is approved and how errors fall across groups (spec §1.6). Access (I1) and Fairness (I2) are the equity indicators; Accountability (I3) is the procedural side. The Justice lens applies Rawls: it reports the worst of Access, Fairness and Privacy, the three indicators that speak for thin-file applicants.',
+  nums: ['Equality vs equity in the model: R13 Accuracy only costs Fairness −15; R15 Fairness constraint adds Fairness +20.', 'The digital divide: + Financial data (R02) adds Access +10 but Fairness only +5, because applicants without e-wallet or utility records gain nothing; + Behavioral data (R03) reaches the most people (Access +15) at the price of surveillance (Privacy −25).', 'T1 lifts Access to 80 but leaves Fairness 5 and Privacy 0, so its Justice reading is 0. T5 is the only policy whose weakest score reaches 55.', 'R14’s stated assumption: single-attribute audits may miss intersectional groups such as rural women.', 'X6b, appeals with recourse, is the procedural-justice cell: Fairness +5, Accountability +5.'],
+  cam: [4, 'Say who gains and who loses, then judge by the worst-off: T1’s inclusion is bought with surveillance (Privacy 0).'],
+  extra: 'Missing perspectives to name honestly (spec §1.5.2): applicants were not consulted; people declined may turn to “5-6” moneylenders; explanations assume English or Filipino literacy; remote and Indigenous communities without phones are invisible to every data option; harms after approval are out of scope; more credit is not always good for the borrower; third parties in phone contacts.' },
+
+{ s: 'Governance', t: 'Technology Governance and Responsible Innovation', ch: 'Chapter 3 · Week 12 · 30 Nov–6 Dec', src: null, ev: ['E25', 'E26', 'E31', 'E05', 'E16'],
+  big: 'Govern technology before it hardens: anticipate harms, keep someone answerable, and treat the law as a floor.',
+  ideas: [
+    ['Technology governance', 'The laws, regulators, standards, codes and organizational practices (impact assessments, audits, logs, oversight, appeals) that steer how technology is built and used.'],
+    ['Responsible innovation', 'Four dimensions (Stilgoe, Owen and Macnaghten, 2013): anticipation (what could happen?), reflexivity (what are we assuming?), inclusion (who else should have a say?), responsiveness (can we change course?).'],
+    ['Collingridge dilemma', 'Early on, a technology’s impacts are hard to foresee; once it is entrenched, it is hard to change (Collingridge, 1980). Assess early and keep choices reversible.'],
+    ['Accountability as answerability', 'An actor must explain and justify its conduct to a forum that can question it, pass judgment and impose consequences (Bovens, 2007).'],
+    ['Risk-based regulation', 'The higher the risk, the stronger the duties. The EU AI Act lists credit scoring as high-risk (Annex III 5(b)), with logging, human oversight, deployer duties and a right to an explanation. It is a benchmark only; it does not apply in the Philippines.'],
+    ['Law as a floor, not a ceiling', 'Regulation lags technology (Moor’s policy vacuum, Topic 1). Meeting the law is the minimum; ethics asks what more is owed.'],
+    ['Philippine rules in play', 'The Data Privacy Act and NPC circulars; RA 11765 with BSP Circular 1160 (fair treatment, disclosure, complaints); and the Credit Information System Act, RA 9510 (access, disputes, reasons for refusal).'],
+    ['Risk frameworks', 'NIST’s AI RMF 1.0 organizes the work as GOVERN, MAP, MEASURE and MANAGE, with safeguards proportionate to risk.']
+  ],
+  tbl: { h: ['Dimension', 'What it looks like in a lender'], r: [['Anticipation', 'An impact assessment before launch'], ['Reflexivity', 'Stating assumptions and limits openly'], ['Inclusion', 'Appeals, complaint channels, consulting affected groups'], ['Responsiveness', 'Audits that lead to fixes']] },
+  rem: ['Assess early: change gets harder after launch.', 'Accountable means someone must answer, to someone who can judge.'],
+  where: 'Explanations (D3), human review (D4) and the pre-launch assessment and audits (D5) change who can question a decision and how the lender answers to regulators (spec §1.6). Accountability (I3) covers both the applicant’s ability to learn why and contest, and the lender’s ability to show the system is checked, after Bovens. Both D5 safeguards start with a pre-launch impact assessment (anticipation, the Collingridge dilemma); audits are responsiveness; appeals are inclusion.',
+  nums: ['T0 is the law as a floor: the minimum-compliance plan meets what Philippine law clearly requires and otherwise picks the cheapest or most conventional option. It lands at Accountability 50, with Access and Fairness at 25.', 'Legal flags never change scores: three Legal cautions (R03, R19, R20) and two Legal notes (R16, R22).', 'T3 reaches Accountability 100; T1 falls to 0 (raw −25, capped).', 'R14 Yearly audit: Accountability +10 but Privacy −5, because audits need applicants’ group data (Andrus et al., 2021).'],
+  cam: [2, 'Introduce T0 as the legal minimum, then show how far the law alone gets a thin-file applicant.'] },
+
+{ s: 'Sustainability', t: 'Computing and Sustainability', ch: 'Chapter 3 · Week 13 · 7–12 Dec', src: null, ev: ['E32', 'E21', 'E11', 'E22', 'E34'],
+  big: 'A technologically effective system is not necessarily a sustainable one: count energy, hardware and people.',
+  ideas: [
+    ['Sustainable development', 'Meeting present needs without compromising future generations’ ability to meet their own (WCED, 1987). Topic 5 adds that sustainability is environmental, social, economic and cultural.'],
+    ['Green AI', 'Report and reduce computing cost alongside accuracy; buying small gains with huge compute is a choice (Schwartz et al., 2020). Training large neural models uses a lot of energy and emits CO₂ (Strubell et al., 2019).'],
+    ['Carbon intensity', 'Where and when you compute matters: a data centre’s energy mix changes training emissions substantially (Patterson et al., 2021). In 2025 fossil fuels produced 75% of Philippine grid electricity, coal alone 57% (DOE, 2026).'],
+    ['Operational vs embodied impact', 'Electricity in use against the hardware itself: manufacturing, materials, cooling and e-waste. Renewable power cuts the first, not the second.'],
+    ['Social sustainability', 'Workloads, burnout and displaced jobs count, not just watts (Topics 1 and 5).'],
+    ['Economic sustainability', 'A program that cannot pay for itself will not last; in the model that is Viability.'],
+    ['Trade-offs', 'Greener is not better on every value: a renewable cloud region abroad moves data out of national jurisdiction.'],
+    ['Practices', 'Right-size models, retrain only as often as needed, choose low-carbon regions, keep less data, extend hardware life.']
+  ],
+  tbl: { h: ['Side', 'What to count', 'Ethos.io indicator'], r: [['Environmental', 'Energy, emissions, hardware, storage', 'Sustainability (I5)'], ['Social', 'Reviewer workload and burnout', 'Sustainability (I5)'], ['Economic', 'Costs, losses, regulatory risk', 'Viability (I6)']] },
+  rem: ['Renewable power cuts emissions, not hardware.', 'Fresher models cost energy; ask how fresh they need to be.'],
+  where: 'Model size (D2), retraining frequency and hosting (D6) and storage (D7) change energy and hardware use, and reviewer workload is the social side (spec §1.6). Sustainability (I5) is environmental plus workload; Viability (I6) is the economic side. The tension the model must show: frequent retraining keeps a model current but raises energy use, and renewable cloud hosting cuts emissions but moves data abroad.',
+  nums: ['D6: quarterly on renewable cloud (R16) is Sustainability +15; weekly on renewable cloud (R22) +5; weekly on the Philippine grid (R17) −15.', 'D2: scorecard +5, deep model −10. X5a (deep × weekly grid) costs a further −15; X5b (deep × weekly cloud) still costs −5 for hardware, the embodied impact.', 'T1 bottoms out at Sustainability 0; T0 and T2 hold 80, the highest any policy reaches.', 'Virtue duty V6, limit environmental harm (ACM 1.1), is met unless D6 is weekly on-premise.'],
+  cam: [4, 'Name the green-but-offshore trade-off: renewable cloud cuts emissions, but the region is outside the Philippines (Legal note, Data Privacy Act Sec. 21).'] }
+];
+
+/* ---------- self-test: two questions on each topic by itself, two on Ethos.io ---------- */
+const Q = [
+['0a', 0, 'own', 'Under the course’s AI usage policy, what is expected whenever AI helps with a course requirement?', ['Avoid AI for anything graded', 'Document the tool, how it was used and why', 'Get written approval from the faculty-in-charge first', 'Keep AI text under half of the output'], 1, 'The course is AI-positive: use is permitted when ethical and transparent, and students document the tool, how it was used and the rationale. You stay responsible for the result.'],
+['0b', 0, 'own', 'A student’s course total is 76. What grade is that?', ['2.75, a pass', '3.00, the minimum passing grade', '4.00, a conditional grade', '5.00, a failure'], 1, '75–76 maps to 3.00, the minimum pass (75%). The course gives no 4.00 or EXT.'],
+['0c', 0, 'proj', 'Where does Ethos.io meet the course guide’s transparency rule on AI?', ['The footer disclaimer on every page', 'The Declaration of AI use on Page 4: each tool, task and how its output was verified', 'A comment inside the scoring engine', 'The YouTube description'], 1, 'F-R2 puts the declaration on Page 4, built from the spec’s §7 AI-use log. The footer disclaimer is about hypothetical values.'],
+['0d', 0, 'proj', 'The brief and the course guide give different final deadlines. What does the spec say to do?', ['Use the later date, 20 Dec', 'Use the earlier date and skip the video', 'Confirm the deadline with Doc Rein', 'Ask the tutor to extend both'], 2, 'Spec §6 lists it as an open action: the brief says 20 Dec 2026, 11:59:59 PM (GMT+8); the course guide lists 12 Dec.'],
+['1a', 1, 'own', 'A company obeys every privacy law in its country but sells browsing data its users never expected to be shared. Which statement fits Topic 1?', ['It is legal, so it is ethical', 'It may be legal and still unethical: law and ethics can disagree', 'It is illegal because users feel betrayed', 'It is only a matter of personal morals'], 1, 'Law sets what is allowed or required; ethics asks what we ought to do. They do not always agree.'],
+['1b', 1, 'own', 'Who described computers as creating “policy vacuums” and “conceptual muddles”?', ['Walter Maner', 'Deborah Johnson', 'James Moor', 'Donald Gotterbarn'], 2, 'Moor: new capabilities arrive before policies exist, and the concepts themselves may need clarifying first.'],
+['1c', 1, 'proj', 'Ethos.io says unfair lending existed long before AI, and that alternative data and machine learning give it a new, harder-to-detect form. Whose view is that?', ['Maner: entirely new problems', 'Johnson: new forms of familiar problems', 'Gotterbarn: professional ethics', 'The Ten Commandments'], 1, 'Spec §1.7.1 frames the scenario with Johnson’s view.'],
+['1d', 1, 'proj', 'Which Topic 1 issue is actually scored in the model?', ['Software piracy', 'Workplace effects: reviewer workload and reliance on automation (R12, X6a)', 'Cybersquatting', 'Anonymity in online forums'], 1, 'R12 costs Sustainability −5 for reviewer workload; X6a models reviewers deferring to the score.'],
+['2a', 2, 'own', 'An AI hiring tool is 90% accurate overall. What would the justice lens add?', ['Is the tool profitable?', 'Are its errors spread evenly across groups of applicants?', 'Did the developers mean well?', 'Does it follow the company’s coding standards?'], 1, 'Justice looks at how benefits and burdens are distributed, not at the total.'],
+['2b', 2, 'own', 'Under pressure to ship untested code, which SE Code principle reminds a team lead that “my manager told me to” does not remove her accountability?', ['Colleagues', 'Self', 'Judgment', 'Profession'], 2, 'Judgment: keep integrity and independence in professional judgment, with duties to employers consistent with the public interest.'],
+['2c', 2, 'proj', 'How does the Simulator compute the Justice and fairness lens?', ['The average of all seven indicators', 'The lowest of Access, Fairness and Privacy', 'The number of professional duties met', 'Floors of 40 on Privacy and Accountability'], 1, 'Rawls: judge a policy by how the worst-off fare. The average is the Consequences lens, the floors are Duties, the duty count is Virtue.'],
+['2d', 2, 'proj', 'T4 averages 53 (Moderate) and meets 5 of 6 duties (Strong). Why does its Justice reading still say Low?', ['Access is below 40', 'Privacy is 20, the lowest of the three thin-file indicators', 'Viability is 45', 'Five interactions fired'], 1, 'Justice takes the lowest of Access (85), Fairness (70) and Privacy (20).'],
+['3a', 3, 'own', 'A database is encrypted and has never been breached, but the company starts using purchase histories to set individual prices without telling customers. What kind of problem is this?', ['A data protection failure', 'None: the data is secure', 'A data privacy problem: the use, not the security', 'An intellectual property problem'], 2, 'Protection asks whether data is safeguarded; privacy asks whether it should be used this way at all.'],
+['3b', 3, 'own', 'A gym app records members’ precise location every minute “to improve service”, though it only needs check-in times. Which Data Privacy Act principle is most at issue?', ['Transparency', 'Legitimate purpose', 'Proportionality', 'The right to correct data'], 2, 'Proportionality: collection should be adequate, relevant, necessary and not excessive for the purpose.'],
+['3c', 3, 'proj', 'Why does Ethos.io keep Privacy (I4) and Security (I7) as separate indicators?', ['They never move together', 'Privacy is collection and control; Security is the harm if data leaks or is misused. Secure data can still be misused', 'Security is a legal matter and Privacy is not', 'To make the dashboard longer'], 1, 'They correlate 0.80, but hosting moves them in opposite directions, D4 moves only Security, and D2 and D5 only Privacy.'],
+['3d', 3, 'proj', 'With bureau-only data, what happens when T0 switches from bundled to granular consent?', ['Nothing: X8 does not fire, so consent has no effect', 'Accountability and Privacy rise by 10, Viability falls by 10, and the legal caution goes away', 'Access rises because more people apply', 'Security rises by 10'], 1, 'R21 replaces R20: Accountability 50 → 60, Privacy 60 → 70, Viability 55 → 45 (TC-25). X8 needs alternative data, so it stays silent.'],
+['4a', 4, 'own', 'Someone changes a student’s grade without authorization; nothing is exposed. Which CIA objective failed?', ['Confidentiality', 'Integrity', 'Availability', 'None'], 1, 'Integrity: the information can no longer be trusted.'],
+['4b', 4, 'own', 'An IT intern notices that an admin panel still accepts its default password. What should he do?', ['Log in to confirm the risk', 'Tell friends so they avoid the system', 'Stop, test nothing further, and report it to the system owner', 'Ignore it, since he did not build it'], 2, 'Discovering a weakness is not permission to exploit it; testing beyond your authorization creates risk.'],
+['4c', 4, 'proj', 'Why do Borderline review (R11) and Appeals for all (R12) each lower Security by 5?', ['Reviews slow the system down', 'More staff gain privileged access to sensitive files, raising insider-misuse exposure', 'Appeals are stored offshore', 'Reviewers delete data'], 1, 'Privileged access is a position of trust (Topic 4); more people holding it widens exposure.'],
+['4d', 4, 'proj', 'Which pair carries the “sensitivity × duration” penalty, X7?', ['Deep model × weekly grid', 'Behavioral data × kept indefinitely', 'Bundled consent × alternative data', 'Appeals × deep model'], 1, 'X7 costs Privacy −5 and Security −10: the most sensitive data, kept forever, stays exposed to every future breach.'],
+['5a', 5, 'own', 'A loan officer signs off every AI decision in seconds and has never overturned one. What does Topic 5 call this?', ['Meaningful oversight', 'The rubber-stamp problem', 'Explainability', 'AI literacy'], 1, 'Oversight needs real authority to examine, question, override and reject; automatic approval is not oversight.'],
+['5b', 5, 'own', 'Which change improves explainability, not just transparency?', ['A notice that AI is used in screening', 'Telling each applicant which factors drove their result and how to contest it', 'Publishing last year’s accuracy rate', 'Adding a staff signature to each decision'], 1, 'Transparency says AI is involved; explainability lets people understand and challenge this particular result.'],
+['5c', 5, 'proj', 'All three D3 options assume transparency. What do they vary?', ['Model size', 'Explainability: no reasons, top reasons, or reasons plus recourse', 'Where data is hosted', 'How long data is kept'], 1, 'Spec §1.7.3: every option assumes people know AI is used; the options vary how far they can understand and contest the result.'],
+['5d', 5, 'proj', 'What does X6a model?', ['Deep model × weekly retraining', 'Borderline review with no reasons: reviewers defer to the score (Accountability −10)', 'Appeals with recourse', 'Bundled consent with alternative data'], 1, 'Reviewers who see only a score tend to defer to it, so review exists in name only.'],
+['6a', 6, 'own', 'An app lets you sign up instantly but hides “Delete account” behind five menus and a support chat. Which dark pattern is this?', ['False urgency', 'Sneaking', 'Obstruction', 'Forced action'], 2, 'Obstruction makes an action, usually leaving, needlessly hard.'],
+['6b', 6, 'own', 'A developer pastes an AI-generated function into production without review, and it has a security flaw. Who is responsible for it?', ['The AI tool', 'No one', 'The users', 'The developer'], 3, 'Code incorporated into a system remains the developer’s responsibility, whatever its source.'],
+['6c', 6, 'proj', 'Which Ethos.io option is a dark pattern, and which one?', ['Fully automated review: obstruction', 'Bundled consent: forced action', 'Keep indefinitely: sneaking', 'No reasons: false urgency'], 1, 'One “I agree” for every use, with no way to apply without it (R20); it also carries a Legal caution.'],
+['6d', 6, 'proj', 'Which test shows there is no silver-bullet policy?', ['TC-01', 'TC-11', 'TC-13', 'TC-21'], 2, 'TC-13 enumerates all 2,916 policies: none reaches 60 on all seven, and the best weakest score is 55 (T5).'],
+['7a', 7, 'own', 'One cutoff for every applicant, against adjusting so qualified people in every group get the same chance. Which pair of ideas is this?', ['Privacy vs security', 'Equality vs equity', 'Procedural vs distributive justice', 'Anticipation vs responsiveness'], 1, 'Equality treats everyone the same; equity adjusts for unequal starting points.'],
+['7b', 7, 'own', 'Audits find no gap by gender and none by region, yet rural women are approved far less often. Which concept explains the miss?', ['Intersectionality', 'The digital divide', 'Maximin', 'Proportionality'], 0, 'Single-attribute checks miss compound disadvantage where identities meet (Crenshaw, 1989).'],
+['7c', 7, 'proj', 'T1 lifts Access to 80. Why does its Justice reading fall to 0?', ['Viability is 95', 'The lens takes the lowest of Access, Fairness and Privacy, and Privacy is 0', 'Four interactions fired', 'Access is capped'], 1, 'Inclusion bought with surveillance: the worst-off indicator decides the reading.'],
+['7d', 7, 'proj', 'Why does + Financial data (R02) add only Fairness +5?', ['E-wallet data is illegal', 'Applicants without e-wallet or utility records gain nothing: the digital divide', 'It lowers Access', 'It needs a deep model'], 1, 'Spec R02: Minor, because applicants without digital payment records gain nothing.'],
+['8a', 8, 'own', 'Early on, a technology’s effects are hard to foresee; later, it is hard to change. What is this called?', ['The policy vacuum', 'The Collingridge dilemma', 'The rubber-stamp problem', 'Function creep'], 1, 'Collingridge (1980): the dilemma of control.'],
+['8b', 8, 'own', 'In Stilgoe and colleagues’ framework, which dimension means changing course as new knowledge or values emerge?', ['Anticipation', 'Reflexivity', 'Inclusion', 'Responsiveness'], 3, 'Responsiveness: the capacity to change direction in response to stakeholders and new information.'],
+['8c', 8, 'proj', 'Why do both D5 safeguard options start with a pre-launch impact assessment?', ['The EU AI Act applies in the Philippines', 'Anticipation: harms are easier to address before launch (the Collingridge dilemma)', 'Audits are cheaper than models', 'To raise Viability'], 1, 'Spec §1.7.4 ties the pre-launch assessment to anticipation and Collingridge.'],
+['8d', 8, 'proj', 'What does T0, the minimum-compliance plan, demonstrate?', ['The best policy', 'What the law alone delivers: Access and Fairness stay at 25', 'That bundled consent is illegal', 'That deep models are required'], 1, 'The law is a floor: T0 is legal, yet thin-file applicants are left out and fairness is unchecked.'],
+['9a', 9, 'own', 'How did the World Commission on Environment and Development define sustainable development?', ['Using only renewable energy', 'Meeting present needs without compromising future generations’ ability to meet their own', 'Maximizing growth while cutting costs', 'Recycling all hardware'], 1, 'WCED (1987), Our Common Future.'],
+['9b', 9, 'own', 'A bank calls its deep model “green” because training runs on renewable power, though it retrains weekly on ever more hardware. What is it leaving out?', ['Operational emissions', 'Embodied impact: the hardware and materials behind each run', 'Data privacy', 'Model accuracy'], 1, 'Renewable power cuts operational emissions, not the hardware.'],
+['9c', 9, 'proj', 'Which D6 option scores best on Sustainability, and what does it cost?', ['Weekly on the Philippine grid; nothing', 'Quarterly on renewable cloud (+15); data is processed abroad and the model adapts more slowly', 'Weekly on renewable cloud (+15); nothing', 'All three score the same'], 1, 'R16: Sustainability +15, but Access −5, Privacy −5 and Viability −10, with a Legal note (Data Privacy Act Sec. 21).'],
+['9d', 9, 'proj', 'Which interaction captures operational vs embodied impact?', ['X5a', 'X5b', 'X7', 'X8b'], 1, 'X5b: a deep model retrained weekly on renewable cloud still costs Sustainability −5 for hardware.']
+].map(q => ({ id: q[0], t: q[1], k: q[2], q: q[3], o: q[4], a: q[5], w: q[6] }));
+/* Spread the right answers over A–D, the same way on every visit. Options in a natural order (grades, names in
+   reading order, the DPA principles, CIA, test IDs, Stilgoe's four dimensions, interaction IDs) keep that order. */
+(function spread() {
+  const keep = new Set(['0b', '1b', '3b', '4a', '6d', '8b', '9d']);
+  const used = [0, 0, 0, 0];
+  Q.forEach(q => { if (keep.has(q.id)) used[q.a]++; });
+  Q.forEach((q, i) => {
+    if (keep.has(q.id)) return;
+    let p = -1;
+    for (let j = 0; j < q.o.length; j++) { const c = (i + j) % q.o.length; if (p < 0 || used[c] < used[p]) p = c; }
+    const o = q.o.slice(), right = o.splice(q.a, 1)[0];
+    o.splice(p, 0, right);
+    q.o = o; q.a = p; used[p]++;
+  });
+})();
+
+/* ---------- video: people, segments, rehearsal questions, checklist ---------- */
+const PEOPLE = [['Sharmaine', 'c'], ['Jess David', 'c'], ['Samuel', 'c'], ['Michael', 'd'], ['Romilton', 'd']];
+const SEGS = [
+  { t: 'Scenario and why it matters', spec: '2:00–2:30', lo: 120, hi: 150, team: 'Content Team', screen: 'Home',
+    show: ['Home: the scenario overview, stakeholders and the four key tensions'],
+    say: ['Ethos.io is a fictional Philippine digital bank about to let an AI system approve or decline small personal and micro-business loans; many applicants have a thin file or no CIC record.', 'Why it matters: only 50% of Filipino adults had a formal account in 2025, down from 56% in 2021 (BSP survey, via BusinessWorld, 2026). Alternative data could reach them.', 'The risk: in 2019 the NPC banned 26 online lending apps from processing personal data after borrower-shaming complaints, and lenders may no longer collect phone contact lists.', 'Credit scoring is high-risk AI under the EU AI Act, a benchmark only; at home, RA 11765 and BSP Circular 1160 require fair treatment, clear information, privacy and ways to complain.', 'The stakeholders, and the guiding question. One promise: the simulator runs no AI; every score comes from fixed, published rules.'],
+    tp: [1, 3, 7, 0],
+    watch: ['Say “hypothetical” once: the simulator illustrates trade-offs; it does not predict real outcomes.', 'Cite the 50% figure as the BSP survey reported by BusinessWorld, as Page 4 does.'] },
+  { t: 'Model walkthrough', spec: '3:00', lo: 165, hi: 195, team: 'Dev Team and Content Team', screen: 'How the Model Works, then the T1 ledger',
+    show: ['Model page: the formula, the weight and confidence scales, the rule matrix', 'One rule card with its evidence, e.g. R03 with E02 and its Legal caution', 'One interaction in detail: X8 (consent × data) or X6a (rubber stamp)', 'Simulator with T1 loaded: “Why the scores changed”, down to the capped totals'],
+    say: ['8 decisions with 22 options; 7 indicators from 0 to 100, where higher is always better.', 'Score = 50 + main effects + fired interactions, capped between 0 and 100. 50 is the midpoint, not “no decision”.', 'Weights follow the size of the harm: ±5 Minor, ±10 Moderate, ±15 Significant, ±20 Major, ±25 Severe. Legal status informs the confidence rating and the legal flags, not the size.', 'Confidence A is strong (Philippine law, a regulator action or a credit-scoring study), B moderate (indirect evidence), C weak (a reasoned assumption).', '22 main-effect rules and 7 interaction pairs with 10 triggering cells; only two-way interactions are modeled.', 'X8: with alternative data, bundled consent forces everyone to share (X8a, Privacy −10); granular opt-in lets applicants choose, and those who decline are scored on thinner files (X8b).', 'T1’s ledger: Accountability adds up to −25 and Privacy to −15, so both are capped at 0.'],
+    tp: [2, 3, 5, 6, 8],
+    watch: ['Weights are ranked judgments added as if they were measured; say so.', 'Capping hides differences: 375 of the 2,916 policies (12.9%) hit 0 or 100 somewhere.'] },
+  { t: 'Demo', spec: '3:00–3:30', lo: 180, hi: 210, team: 'Dev Team', screen: 'Simulator',
+    show: ['Open the live 0.8 Simulator: T0, the minimum-compliance plan, loads with Access 25 and Fairness 25.', 'Point at an option’s effect preview (▲ ▼) and at the Legal caution on Bundled consent.', 'Load T1 · Automate for growth (4IR): Access 80 and Viability 95, but Fairness 5 and Accountability, Privacy and Sustainability at 0. X1, X5a, X7 and X8a fire.', 'Stop on the lens readings: Average 27 (Low), duties at risk, worst-off 0 (Privacy), 0 of 6 duties.', 'Load T3 · Responsible inclusion (5IR): Fairness 90 and Accountability 100, but Viability 15. X6b and X8b fire; 6 of 6 duties.', 'Load T5 · Most balanced: its weakest score, 55, is the best any policy manages.', 'Read “The trade-off” aloud, click a rule ID to open its card on the Model page, then an exhibit on Page 4.'],
+    say: ['How to use it: change any decision and everything updates at once; there is no Submit button.', 'Contrast, don’t list: T1 buys access and profit with fairness, accountability and privacy; T3 pays for inclusion with the lender’s margin.', 'Name each interaction as it fires and say why the pair is worse, or better, than either choice alone.'],
+    tp: [2, 5, 7, 3],
+    watch: ['Use the presets instead of clicking eight controls on camera.', 'Record at 1920 × 1080 with the browser at 125–150% zoom; close other tabs and silence notifications.', 'Check every number you say against the rehearsal panel below.'] },
+  { t: 'Ethical insights and limitations', spec: '2:00–2:30', lo: 120, hi: 150, team: 'Content Team', screen: 'Simulator, then Page 3 limitations',
+    show: ['Simulator: “Who gains, who loses” for T1, then for T3', 'Model page: assumptions, limitations and missing perspectives'],
+    say: ['Who gains, who loses: under T1 the lender gains (Viability 95) and applicants carry the surveillance; under T3 the lender pays (Viability 15).', 'No silver bullet: none of the 2,916 possible policies reaches 60 on all seven indicators.', 'Why the lenses disagree: the same scores, four questions. T4 averages 53 and meets 5 of 6 duties, yet its worst-off score is 20 (Privacy).', 'Key assumptions: effects add up; only two-way interactions; weights are ranked judgments; scores describe the whole system as a snapshot; most evidence is from the US and Europe.', 'Missing perspectives: applicants were not consulted; informal “5-6” lenders; language and literacy; remote and Indigenous communities without phones; harms after approval; over-indebtedness; third parties in phone contacts.', 'Close on the guiding question: choices about data, model, oversight and infrastructure shift who gets credit, who answers for it, and what it costs in privacy and energy.'],
+    tp: [2, 7, 8, 9],
+    watch: ['Don’t crown a best policy; say what each one trades.', 'End on a limitation stated honestly, not a slogan.'] }
+];
+const QA = [
+  ['Why does every score start at 50?', 'Fifty is the midpoint of the 0–100 scale, not “no decision”. Every option moves at least one score, so even the starting policy has a profile: T0 is Access 25, Fairness 25, Accountability 50, Privacy 60, Sustainability 80, Viability 55, Security 70.'],
+  ['Why is there no overall score?', 'Values such as privacy and viability cannot be traded on one scale, so all seven indicators count equally and are never added up. The Consequences lens shows an average only as one framework’s view (spec §1.5.1).'],
+  ['Are the weights measured?', 'No. They are ranked judgments on a five-level harm scale, from ±5 Minor to ±25 Severe, added as if they were measured. Each rule shows its evidence and an A, B or C confidence rating; legal status informs the confidence rating and the legal flags, not the size.'],
+  ['Why is T3’s Viability only 15?', 'Responsible inclusion costs the lender: the fairness constraint (−10), appeals for all (−10), quarterly cloud hosting (−10), recourse (−5), granular consent (−5) and X8b (−5), offset only by + Financial data (+5) and the ensemble model (+5). That is the trade-off, not a bug.'],
+  ['Does the simulator use AI?', 'No. Every score comes from fixed, published rules in one data file, and the Model page renders the same data. AI helped the team draft and build; that is declared on Page 4.'],
+  ['Why keep Privacy and Security apart?', 'Privacy is what is collected, with what consent and under whose jurisdiction; Security is the harm if data leaks or insiders misuse it. They correlate 0.80, but hosting moves them in opposite directions and human review moves only Security.'],
+  ['Why cite the EU AI Act if it does not apply?', 'As a benchmark: it treats credit scoring as high-risk AI. Philippine law governs the scenario: the Data Privacy Act and NPC circulars, RA 11765 with BSP Circular 1160, and RA 9510.'],
+  ['Is there a best policy?', 'No silver bullet: none of the 2,916 policies reaches 60 on every indicator. T5 is the only policy whose weakest score reaches 55, yet it still carries the bundled-consent legal caution, and the lenses rank policies differently.'],
+  ['What are the model’s biggest limits?', 'Effects add up; only two-way interactions; ranked judgments; a system-level snapshot; mostly US and European evidence; capping hides extremes (375 policies, 12.9%); and missing voices, starting with thin-file borrowers themselves.'],
+  ['How do you know the site matches the model?', 'The site is generated from the design spec, and the tester page runs TC-01 to TC-25: hand-traced presets, all four cases of every interaction, boundaries, no dominated option in 8,748 contexts, no silver bullet, and the Model page tables against the data.'],
+  ['Why is bundled consent the default if it carries a legal caution?', 'T0 takes the cheapest or most conventional option in every decision, and one consent screen that discloses every use is common industry practice. The caution shows that minimum compliance can still be legally doubtful and ethically weak, which is why flags sit apart from scores.']
+];
+const CHECKS = [
+  ['c1', 'Confirm the deadline (20 Dec in the brief, 12 Dec in the course guide) and whether this video is also your seminar presentation', 'now'],
+  ['c2', 'Name the speaker for each segment (spec §6) and share the plan above', '12 Dec'],
+  ['c3', 'Each speaker drafts their own talking points; log any AI help in spec §7', '12 Dec'],
+  ['c4', 'Rehearse the demo on the live 0.8 link with presets T0, T1, T3 and T5', '13 Dec'],
+  ['c5', 'Record talking heads separately: landscape, camera at eye level, light in front, quiet room', '14–16 Dec'],
+  ['c6', 'Record the screen at 1920 × 1080, browser zoom 125–150%, notifications off', '14–16 Dec'],
+  ['c7', 'Edit to 10:00–12:00 in the brief’s order, every member on camera at least once', '16 Dec'],
+  ['c8', 'Check captions and every on-screen number against the rehearsal panel', '16 Dec'],
+  ['c9', 'Upload to YouTube as Public or Unlisted (a Private video will not play when embedded)', '17 Dec'],
+  ['c10', 'Add “YouTube video: <link>” under Group details in spec §0, re-run tools/extract_from_docx.py, and have the repo owner push the site', '17 Dec'],
+  ['c11', 'TC-21: open the live link in a private window in Chrome, Firefox and on a phone; every page loads and the video plays', '17 Dec'],
+  ['c12', 'TC-22: review the live site against the brief’s checklist', '18 Dec'],
+  ['c13', 'Submit before the confirmed deadline', '20 Dec']
+];
+const MILESTONES = [
+  [12, 12, 'Script due (spec §5); the course guide’s deadline for final reports and presentation'],
+  [14, 16, 'Record each speaker, then the screen'],
+  [17, 17, 'Upload to YouTube and embed on Home'],
+  [18, 18, 'TC-22: review the live site'],
+  [20, 20, 'Brief deadline, 11:59:59 PM (GMT+8)']
+];
+
+/* ---------- helpers ---------- */
+const DAY = 86400000;
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const dmy = d => new Date(2026, 11, d);
+const fmtD = dt => dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const rel = dt => { const n = Math.round((dt - today) / DAY); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n === -1 ? 'yesterday' : n > 0 ? 'in ' + n + ' days' : (-n) + ' days ago'; };
+const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const fxChips = fx => K.filter(k => fx[k]).map(k => '<span class="fx ' + (fx[k] > 0 ? 'up' : 'dn') + '">' + esc(ind(k).s) + ' ' + sg(fx[k]) + '</span>').join(' ');
+const tagged = (r, n) => r.tp.filter(p => p[0] === n).map(p => p[1]);
+function counts(n) {
+  const c = {};
+  M.rules.forEach(r => { if (tagged(r, n).length) { const id = dec(r.d).id; c[id] = (c[id] || 0) + 1; } });
+  M.xs.forEach(x => { if (tagged(x, n).length) x.p.split(' × ').forEach(id => { c[id] = (c[id] || 0) + 1; }); });
+  return c;
+}
+const studied = n => ST.studied.indexOf(n) >= 0;
+const quizRight = () => Q.filter(q => ST.quiz[q.id] === q.a).length;
+
+/* ---------- map view ---------- */
+function renderMap() {
+  const head = '<thead><tr><th scope="col" style="text-align:left">Topic</th>' + COLS.map((c, i) => '<th scope="col" title="' + esc(M.dec[i].l) + '"' + (i === 0 ? ' class="sep"' : '') + '>' + c[0] + '<span>' + c[1] + '</span></th>').join('') + '<th scope="col" class="sep">◆<span>Lenses</span></th><th scope="col">◆<span>Site</span></th></tr></thead>';
+  const body = T.map((tp, n) => {
+    const c = counts(n);
+    const cells = COLS.map((col, i) => {
+      const v = c[col[0]] || 0;
+      if (!v) return '<td' + (i === 0 ? ' class="sep"' : '') + '></td>';
+      const sz = v >= 6 ? 's3' : v >= 3 ? 's2' : 's1';
+      return '<td' + (i === 0 ? ' class="sep"' : '') + '><a href="#topic-' + n + '" data-proj="1" aria-label="Topic ' + n + ', ' + col[0] + ' ' + col[1] + ': ' + v + ' rules and cells"><i class="dot ' + sz + '">' + v + '</i></a></td>';
+    }).join('');
+    const ex = ['lens', 'site'].map((k, i) => EXTRA[k][n] ? '<td' + (i === 0 ? ' class="sep"' : '') + '><a href="#topic-' + n + '" data-proj="1" title="' + esc(EXTRA[k][n]) + '" aria-label="Topic ' + n + ': ' + esc(EXTRA[k][n]) + '"><i class="mk"></i></a></td>' : '<td' + (i === 0 ? ' class="sep"' : '') + '></td>').join('');
+    return '<tr class="' + (studied(n) ? 'done' : '') + '"><th scope="row"><a href="#topic-' + n + '"><span class="tn">' + n + '</span>' + tp.s + '</a></th>' + cells + ex + '</tr>';
+  }).join('');
+  $('#map').innerHTML = '<caption class="lab" style="caption-side:bottom;text-align:left;padding-top:8px">Topic 0 lives in the deliverables, so it has no rule tags.</caption>' + head + '<tbody>' + body + '</tbody>';
+  $('#maplist').innerHTML = T.map((tp, n) => {
+    const c = counts(n);
+    const chips = COLS.filter(col => c[col[0]]).map(col => '<span class="chip">' + col[0] + ' ' + col[1] + ' · ' + c[col[0]] + '</span>').join('') + ['lens', 'site'].filter(k => EXTRA[k][n]).map(k => '<span class="chip r">◆ ' + (k === 'lens' ? 'Lenses' : 'Site') + '</span>').join('');
+    return '<li><a href="#topic-' + n + '" data-proj="1"><span class="' + (studied(n) ? 'done' : '') + '"><span class="tn">' + n + '</span></span> ' + esc(tp.t) + '<span class="chips">' + chips + '</span></a></li>';
+  }).join('');
+  const rows = MILESTONES.map(m => {
+    const a = dmy(m[0]), b = dmy(m[1]), on = a <= today && today <= b;
+    const cls = b < today ? 'past' : on || Math.round((a - today) / DAY) === 1 ? 'now' : '';
+    const when = m[1] === m[0] ? fmtD(a) : a.toLocaleDateString('en-GB', { weekday: 'short' }) + ' ' + a.getDate() + '–' + b.getDate() + ' ' + a.toLocaleDateString('en-GB', { month: 'short' });
+    return { a, h: '<li class="' + cls + '"><span class="dd">' + when + '<span class="rel">' + (on && m[1] !== m[0] ? 'under way' : rel(a)) + '</span></span><span>' + m[2] + '</span></li>' };
+  });
+  let at = rows.findIndex(r => r.a >= today);
+  if (at < 0) at = rows.length;
+  rows.splice(at, 0, { h: '<li class="now"><span class="dd">' + fmtD(today) + '<span class="rel">today</span></span><span>You are here</span></li>' });
+  $('#docket').innerHTML = rows.map(r => r.h).join('');
+  renderProg();
+}
+function renderProg() {
+  const tot = ST.plan.dur.reduce((a, b) => a + b, 0);
+  $('#prog').innerHTML = '<span>Studied <b>' + ST.studied.length + ' of 10</b> topics</span><span>Self-test <b>' + quizRight() + ' of ' + Q.length + '</b> correct</span><span>Video plan <b>' + mmss(tot) + '</b></span>';
+}
+
+/* ---------- topic view ---------- */
+function qHTML(q) {
+  const ans = ST.quiz[q.id];
+  const done = ans !== undefined;
+  return '<div class="q" data-qid="' + q.id + '"><p class="qq"><span class="qk">' + (q.k === 'own' ? 'On its own' : 'In Ethos.io') + ' · Topic ' + q.t + '</span>' + q.q + '</p><div class="qo">' + q.o.map((o, i) => '<button type="button" data-q="' + q.id + '" data-i="' + i + '"' + (done ? ' class="' + (i === q.a ? 'ok' : i === ans ? 'no' : '') + '" aria-disabled="true"' : '') + '>' + o + '</button>').join('') + '</div>' + (done ? '<p class="qw ' + (ans === q.a ? 'ok' : 'no') + '"><b>' + (ans === q.a ? 'Correct.' : 'Not quite.') + '</b>' + q.w + ' <button type="button" class="linkbtn" data-retry="' + q.id + '">Try again</button></p>' : '') + '</div>';
+}
+function tableHTML(tb) {
+  return '<div class="scroll"><table class="tbl stack"><thead><tr>' + tb.h.map(h => '<th scope="col">' + h + '</th>').join('') + '</tr></thead><tbody>' + tb.r.map(r => '<tr>' + r.map((c, i) => '<td data-l="' + (tb.h[i] || '') + '">' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+function rulesHTML(n) {
+  const rows = [];
+  M.rules.forEach(r => { const c = tagged(r, n); if (c.length) rows.push('<li><span class="rid">' + esc(r.id) + '</span><span>' + esc(dec(r.d).id + ' = ' + opt(r.d, r.o).s) + '<small>' + esc(c.join('; ')) + ' · confidence ' + esc(r.c) + '</small></span><span class="fxs">' + fxChips(r.fx) + '</span></li>'); });
+  M.xs.forEach(x => { const c = tagged(x, n); if (c.length) rows.push('<li><span class="rid">' + esc(x.id) + '</span><span>' + esc(x.t) + ' <span class="muted">(' + esc(x.p) + ')</span><small>' + esc(c.join('; ')) + ' · confidence ' + esc(x.c) + '</small></span><span class="fxs">' + fxChips(x.fx) + '</span></li>'); });
+  if (!rows.length) return '<p class="muted">No rule carries Topic ' + n + '; it lives in the deliverables (Page 4 and the video).</p>';
+  const cut = 6;
+  return '<ul class="rules">' + rows.map((h, i) => i < cut ? h : h.replace('<li>', '<li class="more" hidden>')).join('') + '</ul>' + (rows.length > cut ? '<button type="button" class="linkbtn" data-more>Show all ' + rows.length + '</button>' : '');
+}
+function lensHTML() {
+  return '<h4>The four lens readings</h4>' + tableHTML({ h: ['Lens', 'Reading in the Simulator'], r: [['Consequences', 'Average of the seven indicators, with its band: one framework’s view, not an overall score'], ['Duties and rights', 'Privacy and Accountability must stay at 40 or above, and a Legal caution on any chosen option puts a duty at risk'], ['Justice and fairness', 'The lowest of Access, Fairness and Privacy: judge by the worst-off (Rawls)'], ['Virtue and character', 'Duties met out of six: 5–6 Strong, 3–4 Partial, 0–2 Weak']] }) + '<ul class="duties">' + M.duties.map(d => '<li><b>' + esc(d.id) + '</b>' + esc(d.x) + '</li>').join('') + '</ul>';
+}
+function renderTopicTabs(n) {
+  $('#ttabs').innerHTML = T.map((tp, i) => '<a href="#topic-' + i + '"' + (i === n ? ' aria-current="page"' : '') + (studied(i) ? ' class="done"' : '') + '><b>' + i + '</b>' + tp.s + '</a>').join('');
+  const strip = $('#ttabs'), cur = $('#ttabs a[aria-current]');
+  if (cur && strip.getBoundingClientRect) {
+    const sr = strip.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+    if (cr.left < sr.left || cr.right > sr.right) strip.scrollLeft += cr.left - sr.left - (sr.width - cr.width) / 2;
+  }
+}
+function renderTopic(n, fresh) {
+  const tp = T[n];
+  renderTopicTabs(n);
+  const src = tp.src ? 'Condensed from the <a href="' + tp.src[1] + '">' + tp.src[0] + '</a> by Dr. Reinald Adrian Pugoy.' : 'No course page yet (the topic page returned 404 on 11 Dec 2026). Built from the course guide and the sources the team cited in spec §1.7.4.';
+  const reads = tp.read ? tp.read.map(r => '<li><a href="' + r[1] + '">' + r[0] + '</a></li>').join('') : tp.ev.map(id => { const e = M.ev.find(x => x.id === id); return e ? '<li>' + esc(e.c) + ' <span class="muted">(' + esc(id) + ')</span></li>' : ''; }).join('');
+  const qs = k => Q.filter(q => q.t === n && q.k === k).map(qHTML).join('');
+  const sgm = SEGS[tp.cam[0] - 1];
+  $('#topic').innerHTML =
+    '<header class="th"><div><p class="lab">Topic ' + n + ' · ' + tp.ch + '</p><h2>' + tp.t + '</h2><p class="src">' + src + '</p></div>' +
+    '<div class="tctl"><div class="segc" role="group" aria-label="Show">' + [['both', 'Both'], ['own', 'On its own'], ['proj', 'In Ethos.io']].map(m => '<button type="button" data-mode="' + m[0] + '" aria-pressed="' + (ST.mode === m[0]) + '">' + m[1] + '</button>').join('') + '</div>' +
+    '<button type="button" class="btn" id="studyBtn" aria-pressed="' + studied(n) + '">' + (studied(n) ? 'Studied' : 'Mark as studied') + '</button>' + (studied(n) ? '<span class="stamp' + (fresh ? ' new' : '') + '">Studied</span>' : '') + '</div></header>' +
+    '<p class="big">' + tp.big + '</p>' +
+    '<div class="pair" data-mode="' + ST.mode + '">' +
+      '<article class="side own" aria-label="On its own"><h3>On its own <span class="lab">the course reading, condensed</span></h3>' +
+        '<dl class="ideas">' + tp.ideas.map(i => '<dt>' + i[0] + '</dt><dd>' + i[1] + '</dd>').join('') + '</dl>' +
+        tableHTML(tp.tbl) +
+        '<ul class="rem" aria-label="Remember">' + tp.rem.map(r => '<li>' + r + '</li>').join('') + '</ul>' +
+        '<h4>' + (tp.read ? 'Read the original' : 'Sources the team cited') + '</h4><ul class="reads">' + reads + '</ul>' +
+        '<div class="qs">' + qs('own') + '</div></article>' +
+      '<article class="side proj" id="proj" aria-label="In Ethos.io"><h3>In Ethos.io <span class="lab">where it moves a score</span></h3>' +
+        '<p>' + tp.where + '</p>' + (tp.lens ? lensHTML() : '') +
+        '<h4>Numbers to know</h4><ul class="nums">' + tp.nums.map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+        '<h4>Rules and cells tagged Topic ' + n + '</h4>' + rulesHTML(n) +
+        (tp.extra ? '<p style="margin-top:14px">' + tp.extra + '</p>' : '') +
+        '<div class="cam"><b>On camera · Segment ' + tp.cam[0] + ', ' + sgm.t + '</b>' + tp.cam[1] + ' <a href="#video">Open the plan</a></div>' +
+        '<div class="qs">' + qs('proj') + '</div></article>' +
+    '</div>' +
+    '<nav class="pn" aria-label="Previous and next topic">' + (n > 0 ? '<a href="#topic-' + (n - 1) + '">← Topic ' + (n - 1) + ', ' + T[n - 1].s + '</a>' : '<span></span>') + (n < 9 ? '<a href="#topic-' + (n + 1) + '">Topic ' + (n + 1) + ', ' + T[n + 1].s + ' →</a>' : '<a href="#video">Video plan →</a>') + '</nav>';
+}
+
+/* ---------- self-test view ---------- */
+function renderQuiz() {
+  const t = $('#qt').value, k = $('#qk').value;
+  const list = Q.filter(q => (t === '' || q.t === +t) && (k === '' || q.k === k));
+  $('#qlist').innerHTML = list.map(qHTML).join('') || '<p class="muted">No questions match.</p>';
+  const ans = list.filter(q => ST.quiz[q.id] !== undefined).length, ok = list.filter(q => ST.quiz[q.id] === q.a).length;
+  $('#qscore').textContent = ok + ' correct · ' + ans + ' of ' + list.length + ' answered';
+}
+function refreshQ(id) {
+  const q = Q.find(x => x.id === id);
+  $$('.q[data-qid="' + id + '"]').forEach(el => { el.outerHTML = qHTML(q); });
+  if (!$('#v-quiz').hidden) renderQuiz();
+  renderProg();
+}
+
+/* ---------- video view ---------- */
+const PLAN0 = { dur: [135, 180, 195, 135], spk: [[0, 1, 2], [0, 1, 2, 3, 4], [3, 4], [0, 1, 2]] };
+const clone = o => JSON.parse(JSON.stringify(o));
+const validPlan = p => p && Array.isArray(p.dur) && p.dur.length === 4 && p.dur.every(v => Number.isFinite(v) && v >= 30 && v <= 600) && Array.isArray(p.spk) && p.spk.length === 4 && p.spk.every(a => Array.isArray(a) && a.every(i => i >= 0 && i < PEOPLE.length));
+ST.plan = validPlan(ST.plan) ? ST.plan : clone(PLAN0);
+function segKind(i) { const ts = ST.plan.spk[i].map(p => PEOPLE[p][1]); return !ts.length ? '' : ts.every(x => x === 'c') ? 'c' : ts.every(x => x === 'd') ? 'd' : 'm'; }
+function renderPlan() {
+  const P = ST.plan, tot = P.dur.reduce((a, b) => a + b, 0), scale = Math.max(780, tot + 30);
+  $('#rosbar').innerHTML = '<span class="zone" style="left:' + (600 / scale * 100) + '%;width:' + (120 / scale * 100) + '%"></span>' + SEGS.map((s, i) => '<span class="blk ' + segKind(i) + '" style="width:' + (P.dur[i] / scale * 100) + '%" title="' + esc(s.t) + '"><b>' + (i + 1) + ' · ' + mmss(P.dur[i]) + '</b><span>' + s.t + '</span></span>').join('');
+  let ax = ''; for (let m = 0; m * 60 <= scale; m++) ax += '<span style="left:' + (m * 60 / scale * 100) + '%">' + m + '</span>';
+  $('#axis').innerHTML = ax;
+  const inT = tot >= 600 && tot <= 720;
+  const used = new Set([].concat.apply([], P.spk));
+  const missing = PEOPLE.filter((p, i) => !used.has(i)).map(p => p[0]);
+  const off = SEGS.map((s, i) => (P.dur[i] < s.lo || P.dur[i] > s.hi) ? (i + 1) : 0).filter(Boolean);
+  const empty = P.spk.map((a, i) => a.length ? 0 : i + 1).filter(Boolean);
+  $('#rosstat').innerHTML = '<span class="' + (inT ? 'okc' : 'bad') + '">' + (inT ? '✓' : '✗') + ' Total ' + mmss(tot) + (inT ? ', inside 10:00–12:00' : ', outside 10:00–12:00') + '</span>' +
+    '<span class="' + (missing.length ? 'bad' : 'okc') + '">' + (missing.length ? '✗ Not speaking yet: ' + missing.join(', ') : '✓ All five members speak') + '</span>' +
+    '<span class="' + (off.length ? 'bad' : 'okc') + '">' + (off.length ? '✗ Off the spec timing: segment ' + off.join(', ') : '✓ Every segment within spec §5 timing') + '</span>' +
+    (empty.length ? '<span class="bad">✗ No speaker: segment ' + empty.join(', ') + '</span>' : '');
+  $('#segctl').innerHTML = SEGS.map((s, i) => '<div class="sc"><p class="lab">Segment ' + (i + 1) + ' · spec ' + s.spec + '</p><h4>' + s.t + '</h4><div class="step"><button type="button" data-dur="' + i + '" data-by="-15" aria-label="Segment ' + (i + 1) + ': 15 seconds shorter">−</button><output aria-live="polite">' + mmss(P.dur[i]) + '</output><button type="button" data-dur="' + i + '" data-by="15" aria-label="Segment ' + (i + 1) + ': 15 seconds longer">+</button></div><div class="who" role="group" aria-label="Speakers for segment ' + (i + 1) + '">' + PEOPLE.map((p, j) => '<button type="button" data-spk="' + i + '" data-p="' + j + '" aria-pressed="' + (P.spk[i].indexOf(j) >= 0) + '">' + p[0] + '</button>').join('') + '</div></div>').join('');
+  renderProg();
+}
+function planText() {
+  const P = ST.plan, tot = P.dur.reduce((a, b) => a + b, 0);
+  return 'Ethos.io video plan · total ' + mmss(tot) + ' (target 10:00–12:00)\n' + SEGS.map((s, i) => (i + 1) + '. ' + s.t + ' · ' + mmss(P.dur[i]) + ' (spec ' + s.spec + ') · ' + s.screen + ' · ' + (P.spk[i].map(j => PEOPLE[j][0]).join(', ') || 'no speaker yet')).join('\n');
+}
+function renderSegCards() {
+  $('#segcards').innerHTML = SEGS.map((s, i) => '<article class="card"><p class="lab">Segment ' + (i + 1) + ' · ' + s.spec + ' · ' + s.team + ' · on screen: ' + s.screen + '</p><h3>' + s.t + '</h3>' +
+    '<h4>Show</h4><ol>' + s.show.map(x => '<li>' + x + '</li>').join('') + '</ol>' +
+    '<h4>Say, in your own words</h4><ul>' + s.say.map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+    '<h4>Topics to name</h4><div class="chips">' + s.tp.map(n => '<a class="chip" href="#topic-' + n + '">Topic ' + n + ' · ' + T[n].s + '</a>').join('') + '</div>' +
+    '<h4>Watch out</h4><ul>' + s.watch.map(x => '<li>' + x + '</li>').join('') + '</ul></article>').join('');
+}
+let LAB = null;
+function validLab(d) { return d && M.dec.every(x => x.o.some(o => o.k === d[x.k])); }
+LAB = validLab(ST.lab) ? Object.assign({}, ST.lab) : Object.assign({}, preset('T1').d);
+function renderLabCtl() {
+  $('#presets').innerHTML = M.presets.map(p => '<button type="button" data-preset="' + esc(p.k) + '" aria-pressed="false"><b>' + esc(p.k) + '</b>' + esc(p.n) + '</button>').join('');
+  $('#decs').innerHTML = M.dec.map(d => '<label for="dec-' + esc(d.k) + '">' + esc(d.id) + ' · ' + esc(d.l) + '<select id="dec-' + esc(d.k) + '" data-dec="' + esc(d.k) + '">' + d.o.map(o => '<option value="' + esc(o.k) + '">' + esc(o.s) + '</option>').join('') + '</select></label>').join('');
+}
+function renderLab() {
+  const d = LAB;
+  M.dec.forEach(x => { const el = $('#dec-' + x.k); if (el) el.value = d[x.k]; });
+  const match = M.presets.find(p => M.dec.every(x => p.d[x.k] === d[x.k]));
+  $$('#presets button').forEach(b => b.setAttribute('aria-pressed', String(!!match && b.dataset.preset === match.k)));
+  const r = calc(d), s = r.s, L = lenses(d, s), fl = flags(d);
+  const capped = K.filter(k => r.raw[k] !== s[k]);
+  const head = match ? esc(match.k + ' · ' + match.n + ' · ' + match.g) : 'Custom policy';
+  const bars = K.map(k => '<div class="bar"><span>' + esc(ind(k).s) + '</span><span class="bt" role="img" aria-label="' + esc(ind(k).s) + ' ' + s[k] + ' of 100, ' + band(s[k]) + '"><i class="bf ' + band(s[k]) + '" style="width:' + s[k] + '%"></i><i class="b50"></i></span><span class="bv">' + s[k] + '</span></div>').join('');
+  const lens = '<div class="lens"><div><b>Consequences</b>Average ' + L.avg + ' (' + band(L.avg) + ')</div><div><b>Duties and rights</b>' + (L.fails.length ? 'Duty at risk: ' + esc(L.fails.join('; ')) : 'Duties met') + '</div><div><b>Justice and fairness</b>Worst-off score ' + s[L.j] + ' (' + esc(ind(L.j).s) + ', ' + band(s[L.j]) + ')</div><div><b>Virtue and character</b>' + L.met.length + ' of 6 duties met (' + L.vb + ')' + (L.met.length ? '<span class="muted"> · ' + esc(L.met.map(x => x.id).join(' ')) + '</span>' : '') + '</div></div>';
+  const fired = r.fired.length ? '<ul class="fired">' + r.fired.map(x => '<li><span class="rid">' + esc(x.id) + '</span> ' + esc(x.t) + ' · ' + fxChips(x.fx) + '<br><span class="muted">' + esc(M.sen[x.id] || '') + '</span></li>').join('') + '</ul>' : '<p class="muted">Only main effects fired.</p>';
+  const fls = fl.length ? '<ul class="fired">' + fl.map(f => '<li><b>' + esc(f.y) + '</b> on “' + esc(f.o) + '” (' + esc(f.id) + '): <span class="muted">' + esc(f.x) + '</span></li>').join('') + '</ul>' : '<p class="muted">No legal flags.</p>';
+  $('#labout').innerHTML = '<p class="lab">' + head + '</p><div class="bars">' + bars + '</div>' +
+    '<p class="capn">Dotted line: the midpoint, 50. ' + (capped.length ? 'Capped: ' + capped.map(k => esc(ind(k).s) + ' (raw ' + r.raw[k] + ')').join(', ') + '.' : 'Nothing capped.') + '</p>' +
+    lens + '<p class="trade">' + esc(tradeoff(d, s)) + '</p>' +
+    '<h4>Interactions fired</h4>' + fired + '<h4>Legal flags</h4>' + fls +
+    '<div class="rowbtn"><button type="button" class="btn" id="labCopy">Copy these numbers</button><span class="lab" id="labMsg" role="status"></span></div>';
+  ST.lab = Object.assign({}, d); save();
+}
+function labText() {
+  const d = LAB, r = calc(d), s = r.s, L = lenses(d, s);
+  const match = M.presets.find(p => M.dec.every(x => p.d[x.k] === d[x.k]));
+  return (match ? match.k + ' ' + match.n : 'Custom policy') + ': ' + K.map(k => ind(k).s + ' ' + s[k]).join(' · ') + '\nInteractions: ' + (r.fired.map(x => x.id).join(', ') || 'none') + '\nLenses: Average ' + L.avg + ' (' + band(L.avg) + ') · ' + (L.fails.length ? 'Duty at risk: ' + L.fails.join('; ') : 'Duties met') + ' · Worst-off score ' + s[L.j] + ' (' + ind(L.j).s + ', ' + band(s[L.j]) + ') · ' + L.met.length + ' of 6 duties met (' + L.vb + ')\n' + tradeoff(d, s);
+}
+function renderQA() { $('#qa').innerHTML = QA.map(q => '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>').join(''); }
+function renderChecks() { $('#checks').innerHTML = CHECKS.map(c => '<li><label><input type="checkbox" data-check="' + c[0] + '"' + (ST.checks[c[0]] ? ' checked' : '') + '><span>' + esc(c[1]) + '</span><span class="when">' + c[2] + '</span></label></li>').join(''); }
+function copyText(text, msgEl, box) {
+  const done = () => { msgEl.textContent = 'Copied'; setTimeout(() => { msgEl.textContent = ''; }, 2000); };
+  const fallback = () => { if (box) { box.hidden = false; box.value = text; box.focus(); box.select(); msgEl.textContent = 'Select and copy the text below'; } else msgEl.textContent = 'Copy is blocked here'; };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+}
+
+/* ---------- routing ---------- */
+let goProj = false;
+function route(fresh) {
+  const h = location.hash.replace('#', '');
+  const m = /^topic-(\d)$/.exec(h);
+  const v = m ? 'topic' : (h === 'video' || h === 'quiz') ? h : 'map';
+  ['map', 'topic', 'video', 'quiz'].forEach(x => { $('#v-' + x).hidden = x !== v; });
+  $$('.tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'topic') {
+    const n = +m[1];
+    if (goProj && ST.mode === 'own') ST.mode = 'both';
+    ST.last = n; save();
+    $('#navTopic').href = '#topic-' + n;
+    renderTopic(n, fresh === true);
+  }
+  if (v === 'map') renderMap();
+  if (v === 'quiz') renderQuiz();
+  if (v === 'video') renderPlan();
+  if (v === 'topic' && goProj) { const p = $('#proj'); if (p) p.scrollIntoView(); }
+  else if (fresh !== true) window.scrollTo(0, 0);
+  goProj = false;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('button, a');
+  if (!el) return;
+  const ds = el.dataset;
+  if (el.tagName === 'A') { if (ds.proj) goProj = true; return; }
+  if (ds.q !== undefined) {
+    if (ST.quiz[ds.q] !== undefined) return;
+    ST.quiz[ds.q] = +ds.i; save(); refreshQ(ds.q); return;
+  }
+  if (ds.retry) { delete ST.quiz[ds.retry]; save(); refreshQ(ds.retry); return; }
+  if (ds.mode) {
+    ST.mode = ds.mode; save();
+    const pair = $('.pair'); if (pair) pair.dataset.mode = ST.mode;
+    $$('.segc button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === ST.mode)));
+    return;
+  }
+  if (el.id === 'studyBtn') {
+    const n = ST.last || 0, i = ST.studied.indexOf(n);
+    if (i >= 0) ST.studied.splice(i, 1); else ST.studied.push(n);
+    save(); renderTopic(n, i < 0); return;
+  }
+  if (ds.more !== undefined) { $$('.rules .more').forEach(li => { li.hidden = false; }); el.remove(); return; }
+  if (ds.dur !== undefined) {
+    const i = +ds.dur; ST.plan.dur[i] = Math.max(30, Math.min(600, ST.plan.dur[i] + (+ds.by))); save(); renderPlan();
+    const b = $('[data-dur="' + i + '"][data-by="' + ds.by + '"]'); if (b) b.focus(); return;
+  }
+  if (ds.spk !== undefined) {
+    const i = +ds.spk, p = +ds.p, a = ST.plan.spk[i], j = a.indexOf(p);
+    if (j >= 0) a.splice(j, 1); else { a.push(p); a.sort(); }
+    save(); renderPlan();
+    const b = $('[data-spk="' + i + '"][data-p="' + p + '"]'); if (b) b.focus(); return;
+  }
+  if (el.id === 'planReset') { ST.plan = clone(PLAN0); save(); renderPlan(); return; }
+  if (el.id === 'planCopy') { copyText(planText(), $('#copyMsg'), $('#copyBox')); return; }
+  if (ds.preset) { LAB = Object.assign({}, preset(ds.preset).d); renderLab(); return; }
+  if (el.id === 'labCopy') { copyText(labText(), $('#labMsg'), $('#copyBox')); return; }
+  if (el.id === 'qreset') {
+    const t = $('#qt').value, k = $('#qk').value;
+    Q.forEach(q => { if ((t === '' || q.t === +t) && (k === '' || q.k === k)) delete ST.quiz[q.id]; });
+    save(); renderQuiz(); renderProg();
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.dec) { LAB[el.dataset.dec] = el.value; renderLab(); return; }
+  if (el.dataset.check) { ST.checks[el.dataset.check] = el.checked; save(); return; }
+  if (el.id === 'qt' || el.id === 'qk') renderQuiz();
+});
+window.addEventListener('hashchange', () => route(false));
+
+/* ---------- start ---------- */
+$('#qt').innerHTML = '<option value="">All topics</option>' + T.map((tp, n) => '<option value="' + n + '">Topic ' + n + ' · ' + tp.s + '</option>').join('');
+if (typeof ST.last === 'number' && ST.last >= 0 && ST.last <= 9) $('#navTopic').href = '#topic-' + ST.last;
+renderMap();
+renderSegCards();
+renderLabCtl();
+renderLab();
+renderQA();
+renderChecks();
+renderPlan();
+route(true);
+}
+</script>
+</body>
+</html>

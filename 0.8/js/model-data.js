@@ -2092,13 +2092,13 @@ window.ETHOS_MODEL = {
   {
    "id": "E37",
    "isNew": true,
-   "cite": "National Privacy Commission. (2023, November 7). NPC Circular No. 2023-04: Guidelines on consent. https://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf",
+   "cite": "National Privacy Commission. (2023). NPC Circular No. 2023-04: Guidelines on consent. https://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf",
    "use": "Prohibits bundling consent for non-essential processing as a condition of service (Sec. 4(B)) and bans vague/blanket consent (Sec. 4(C)); requires express, demonstrable, easily withdrawable consent (Secs. 10, 12).",
    "rules": "R20, R21, X8a, X8b",
    "also": "legal flag for R20",
    "by": "Samuel Balmedina",
    "where": "Sections 4(B)–(C), 10, and 12 (issued November 7, 2023)",
-   "second": ""
+   "second": "—"
   }
  ],
  "sentences": {

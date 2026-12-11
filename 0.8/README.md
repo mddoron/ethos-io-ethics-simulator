@@ -79,6 +79,10 @@ regenerated, the result is 211 pass, 0 fail, 5 warnings, 4 manual. The warnings 
 the rest of the §1.3 note (a build instruction, left off on purpose) and E37's "(2023, November 7)", which is
 correct APA for a dated document.
 
+Later on 11–12 Dec the spec was revised (v0.8-2 to v0.8-4): own summaries in the §8.5 log, F-S7 and TC-21 without
+Chart.js, an F-G3 exception for the policy-space graph, and E37 cited as "(2023)". The tester now accepts the short
+§1.3 note as the team's decision. The data here was updated to match.
+
 ## Files
 
 | File | What it does | In spec §3.1? |
