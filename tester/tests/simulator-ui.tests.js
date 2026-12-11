@@ -358,7 +358,10 @@
         const s = read(pg).scores;
         t.eq('Clicked dot loads a policy at that point', m[1] + ',' + m[2], s[ax.value] + ',' + s[S.K[1]]);
         t.ok('The loaded policy is shown consistently', U.scoresText(S, R.calc(read(pg).d).scores) === U.scoresText(S, s));
-        t.warn('The dots can only be chosen with a mouse or touch; F-G3 asks that nothing needs a pointer. Keyboard users can still set any policy with the decision controls.');
+        // F-G3 (v0.8) makes the policy-space graph an exception to "nothing needs a pointer"; earlier specs did not.
+        const g3 = (S.features.find(f => f.id === 'F-G3') || {}).feature || '';
+        if (/exception[^.]*policy space/i.test(g3)) t.ok('Dots need a pointer: allowed by the F-G3 exception for the policy space graph', true);
+        else t.warn('The dots can only be chosen with a mouse or touch; F-G3 asks that nothing needs a pointer. Keyboard users can still set any policy with the decision controls.');
       } });
 
     tc({ id: 'SIM-U17', title: 'Links into the Simulator: #p=<policy> and #brief=<n>', ref: 'F-S10 · F-S11',
@@ -406,12 +409,15 @@
 
     // ---------- layout and chart ----------
     tc({ id: 'SIM-U18', title: 'Chart of the seven indicators with a line at 50', ref: 'F-S7', covers: ['TC-21'],
-      steps: 'Look for the indicator chart and the 50 line; note the charting library.', expected: 'F-S7: a Chart.js bar chart with a line at 50 (radar optional)',
+      steps: 'Look for the indicator chart and the 50 line; note the charting library.', expected: () => 'F-S7: ' + ((S.features.find(f => f.id === 'F-S7') || {}).feature || 'a bar chart of the 7 indicators with a line at 50'),
       run: async (ctx, t) => {
         const pg = await open(ctx);
         t.ok('Radar chart present and labelled with all seven scores', pg.$(SEL.radar) && S.indicators.every(i => (pg.$(SEL.radar).getAttribute('aria-label') || '').indexOf(i.short) >= 0));
         t.eq('Bars with a line at 50', S.K.length, pg.$$(SEL.indRow + ' ' + SEL.mid).length);
-        if (!pg.win.Chart) t.warn('F-S7 (and TC-21 “Chart.js loads”) asks for Chart.js; this build draws its own SVG radar and bars instead (README: “the team decides”). Update F-S7 / §3.1 or switch to Chart.js.');
+        // Up to v0.8-2, F-S7 named Chart.js; v0.8 removed it (the site draws its own SVG chart).
+        const s7 = (S.features.find(f => f.id === 'F-S7') || {}).feature || '';
+        if (/Chart\.?js/i.test(s7)) { if (!pg.win.Chart) t.warn('F-S7 (and TC-21 “Chart.js loads”) asks for Chart.js; this build draws its own SVG radar and bars instead. Update F-S7 / §3.1 or switch to Chart.js.'); }
+        else t.ok('F-S7 names no charting library; the chart is drawn without one (no chart library from a CDN)', !pg.$$('script[src]').some(x => /^(https?:)?\/\//.test(x.getAttribute('src')) && /chart/i.test(x.getAttribute('src'))) && !pg.win.Chart);
       } });
 
     tc({ id: 'SIM-U19', title: 'Page layout follows the proposed order', ref: '§2.3',

@@ -6,7 +6,7 @@
  *                    browsers block reading file:// frames. Throws Skip when it can't be read.
  *   pageErrors(path) loads a page with error hooks installed before its scripts run (http only)
  *
- * The site folder is a lever (Target site), default ../0.7.1/.
+ * The site folder is a lever (Target site), default ../0.8/.
  */
 (function () {
   'use strict';
@@ -15,7 +15,7 @@
   class Skip extends Error {}
   T.Skip = Skip;
 
-  const H = { site: '../0.7.1/', show: false };
+  const H = { site: '../0.8/', show: false };
   const host = () => document.getElementById('frames');
   const siteUrl = p => new URL(H.site.replace(/\/?$/, '/') + p, location.href).href;
   const wait = ms => new Promise(r => setTimeout(r, ms));

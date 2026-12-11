@@ -10,7 +10,7 @@
   T.suite('spec', 'Design doc consistency', 'tests/spec.tests.js', (tc, S, R) => {
     tc({ id: 'SPEC-01', title: 'The doc parses: every section the tests need is present', ref: 'whole doc',
       steps: 'Read the .docx and look for each section, table and rule the tester uses.', expected: 'No parsing warnings',
-      run: (ctx, t) => { t.eq('Parsing warnings', '', ctx.S.warnings.join(' | ')); t.actual = ctx.S.warnings.length ? ctx.S.warnings.length + ' warnings' : 'All sections found · spec ' + ctx.S.version; } });
+      run: (ctx, t) => { t.eq('Parsing warnings', '', ctx.S.warnings.join(' | ')); if (ctx.S.versionNote) t.warn(ctx.S.versionNote); t.actual = ctx.S.warnings.length ? ctx.S.warnings.length + ' warnings' : 'All sections found · spec ' + ctx.S.version; } });
 
     tc({ id: 'SPEC-02', title: 'At least 5 decisions with 2+ options each; at least 5 indicators', ref: '§3.2 · §3.3 · REQ-02, REQ-03',
       steps: 'Count decisions, options and indicators.', expected: '≥ 5 decisions, each with ≥ 2 options; ≥ 5 indicators; option counts match §1.5 scope',

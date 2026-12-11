@@ -77,6 +77,62 @@
         }
       } }));
 
+    // Team review (v0.7.1): the top menu stays visible while scrolling, and each page has a section bar. Since 0.8 the
+    // bar never cuts a link off: links that don't fit move into a "More" menu (on phones, a section picker).
+    [[375, 812, 'phone'], [1366, 900, 'laptop']].forEach(([w, hgt, name]) => tc({
+      id: 'GLB-S' + w, title: 'Sticky menu and section bar at ' + w + ' px (' + name + '): every section one click away', ref: 'Team review (v0.7.1) · F-G2 · F-G3', covers: ['TC-20'],
+      steps: 'On every page in a ' + w + '×' + hgt + ' frame: scroll halfway and check the menu and the section bar are on screen; check every section is in the bar or its menu and no link is cut off; open and close the menu; click the first and last section.',
+      expected: 'Menu tabs and section bar stay visible; every section reachable; no clipped links; the menu opens, and Escape closes it; a section link lands just below the bars',
+      run: async (ctx, t) => {
+        for (const p of PAGES) {
+          const pg = await ctx.site.page(p, { width: w, height: hgt }), win = pg.win, doc = pg.doc;
+          // No smooth scrolling, so a click lands at once (the site asks matchMedia for reduced motion).
+          const mm = win.matchMedia.bind(win);
+          win.matchMedia = q => (/prefers-reduced-motion:\s*reduce/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : mm(q));
+          doc.documentElement.style.scrollBehavior = 'auto';  // the page scrolls smoothly (html { scroll-behavior: smooth })
+          await T.harness.wait(120);
+          const nav = pg.$('nav.secnav');
+          if (!t.ok(p + ' · section bar present', nav)) { pg.close(); continue; }
+          const shown = el => !!el && el.offsetParent !== null && win.getComputedStyle(el).visibility !== 'hidden';
+          // Phone-only links (Consequences: on desktop that panel sits beside the decisions) count only at phone width.
+          const all = Array.from(new Set(Array.from(nav.querySelectorAll('a[href^="#"]')).filter(a => w <= 760 || !a.classList.contains('only-phone')).map(a => a.getAttribute('href'))));
+          // Every section has a target, and is reachable: in the row, or in the menu behind a visible button.
+          t.eq(p + ' · every section has a target', '', all.filter(h => !doc.getElementById(h.slice(1))).join(' '));
+          const nr = nav.getBoundingClientRect();
+          const rowLinks = Array.from(nav.querySelectorAll('.secnav-row a')).filter(shown);
+          const cut = rowLinks.filter(a => { const r = a.getBoundingClientRect(); return r.left < nr.left - 1 || r.right > nr.right + 1 || a.scrollWidth > a.clientWidth + 1; });
+          t.eq(p + ' · links cut off', '', cut.map(a => txt(a)).join(', '));
+          const more = nav.querySelector('.secnav-more'), menu = nav.querySelector('.secnav-menu');
+          const viaMenu = shown(more) && menu ? Array.from(menu.querySelectorAll('a')).map(a => a.getAttribute('href')) : [];
+          const reach = new Set(rowLinks.map(a => a.getAttribute('href')).concat(viaMenu));
+          t.eq(p + ' · sections out of reach', '', all.filter(h => !reach.has(h)).join(' '));
+          if (shown(more)) {
+            T.harness.click(more); await T.harness.wait(30);
+            t.ok(p + ' · menu opens', !menu.hidden && more.getAttribute('aria-expanded') === 'true');
+            doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await T.harness.wait(30);
+            t.ok(p + ' · Escape closes the menu', menu.hidden && more.getAttribute('aria-expanded') === 'false');
+            if (w <= 760) t.ok(p + ' · phone shows the section picker', nav.classList.contains('picker'));
+          }
+          // A section link lands just below the sticky bars (16 px gap), unless the page can't scroll that far.
+          const stick = parseFloat(win.getComputedStyle(doc.documentElement).getPropertyValue('--stick')) || 0;
+          const byHref = h => Array.from(nav.querySelectorAll('a')).find(a => a.getAttribute('href') === h && (shown(a) || viaMenu.indexOf(h) >= 0));
+          for (const h of [all[0], all[all.length - 1]]) {
+            const a = byHref(h); if (!a) continue;
+            win.scrollTo({ top: 0, behavior: 'instant' }); await T.harness.wait(30);
+            a.click(); await T.harness.wait(150);
+            const top = doc.getElementById(h.slice(1)).getBoundingClientRect().top;
+            const atEnd = win.scrollY + win.innerHeight >= doc.documentElement.scrollHeight - 2;
+            t.ok(p + ' · ' + txt(a) + ' lands below the bars', Math.abs(top - (stick + 16)) <= 4 || (atEnd && top >= stick), 'top ' + Math.round(top) + ' px, bars ' + Math.round(stick) + ' px');
+          }
+          // Halfway down, the menu tabs and the section bar are still on screen.
+          win.scrollTo({ top: (doc.documentElement.scrollHeight - win.innerHeight) / 2, behavior: 'instant' }); await T.harness.wait(80);
+          const tr = pg.$('nav.tabs').getBoundingClientRect(), sr = nav.getBoundingClientRect();
+          t.ok(p + ' · menu tabs visible after scrolling', tr.top >= -1 && tr.bottom <= win.innerHeight && tr.height > 0, 'tabs at ' + Math.round(tr.top) + '–' + Math.round(tr.bottom) + ' px');
+          t.ok(p + ' · section bar visible after scrolling', sr.top >= tr.bottom - 1 && sr.top <= tr.bottom + 4, 'bar at ' + Math.round(sr.top) + ' px, tabs end ' + Math.round(tr.bottom) + ' px');
+          pg.close();
+        }
+      } }));
+
     tc({ id: 'GLB-04', title: 'Every control has an accessible name; images and charts are labelled', ref: 'F-G3', covers: ['TC-20'],
       steps: 'On each page list buttons, links, inputs, selects and svg images; compute each name.', expected: 'None without a name',
       run: async (ctx, t) => {

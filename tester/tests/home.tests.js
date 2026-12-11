@@ -36,7 +36,7 @@
         else t.eq('Repository', S.group.repository, txt(f['Repository']));
         t.eq('Draft version', 'DRAFT ' + S.version, txt(pg.$('.file-card .draft')));
         ['fullNames', 'repository', 'pagesUrl'].forEach(k => { if (U.tbd(S.group[k]) || !S.group[k]) t.warn('§0 ' + k + ' is still a placeholder (“' + S.group[k] + '”): fill it in before submission.'); });
-        if (S.group.fullNames && !U.tbd(S.group.fullNames)) t.has('Full names shown', txt(pg.$('.file-card')), S.group.fullNames);
+        if (S.group.fullNames && !U.tbd(S.group.fullNames)) t.eq('Members row: the §0 full names', S.group.fullNames, txt(f['Members']));
       } });
 
     tc({ id: 'HOME-03', title: 'Exhibit A: the walkthrough video is embedded', ref: '§0 · F-H3', covers: ['TC-21', 'TC-22'],
