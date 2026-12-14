@@ -1,7 +1,7 @@
 /**
  * tester/lib/spec.js — turns the design specification (.docx blocks from docx.js) into the SPEC object every
  * test case reads its expected values from. It is written independently of the site's own extractor
- * (the site generator, 0.7/tools/extract_from_docx.py), so a bug in the site's pipeline can't hide itself.
+ * (the site generator, extract_from_docx.py, kept with the design spec), so a bug in the site's pipeline can't hide itself.
  *
  * It never throws on a changed document: anything it can't find is recorded in spec.warnings and the tests
  * that need it report "Spec missing" instead of passing.

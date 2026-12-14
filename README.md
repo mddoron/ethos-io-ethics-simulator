@@ -33,15 +33,7 @@ pages fall back to Georgia and Consolas and still work.
 - Content matches the final spec: the §7 AI-use rows, the §8.5 version log (with each member's own summary), E37
   cited as "(2023)", and TC-21 without Chart.js.
 
-## Change the content
 
-`js/model-data.js` and `js/content-data.js` are generated from the design spec by `extract_from_docx.py`, which is
-kept with the spec:
-
-     "Credit Scoring Ethics Simulator - Design Specification v1.0.docx" "path/to/repository"
-
-
-The walkthrough video (F-H3) appears on Home once its YouTube link is in §0 of the spec ("YouTube video: <link>")
 
 ## Test it
 

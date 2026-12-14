@@ -22,15 +22,7 @@ the pages fall back to Georgia and Consolas and still work.
 2. In the repository, go to **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, then select `main` and `/ (root)`.
 3. Record the repository and Pages URLs in §0 of the design spec, then regenerate the data (see below) so Page 1 shows them.
 
-## Change the content
 
-`js/model-data.js` and `js/content-data.js` are generated from the design spec (v0.7.1). Do not edit them by hand:
-change the spec and regenerate them. This folder holds only the site; the generator script is not shipped here.
-
-The site leaves out the spec's internal notes: `[VERIFY …]` notes, tracker IDs such as (C-03), and pointers to
-spec sections. `[TBD]` placeholders stay visible, so nothing unfinished is hidden.
-
-To check the site against the spec, use the test suite in `../tester/` (it targets this folder by default).
 
 ## Files
 
