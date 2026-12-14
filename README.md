@@ -46,7 +46,7 @@ The walkthrough video (F-H3) appears on Home once its YouTube link is in §0 of 
 ## Test it
 
 Serve the repository root over http (for example `python -m http.server 8765`) and open
-`http://localhost:8765/tester/tests.html`. The tester targets this release (`../`) and uses the spec embedded in
+`http://mddoron.github.io/ethos-io-ethics-simulator/tester/tests.html`. The tester targets this release (`../`) and uses the spec embedded in
 `tester/spec/`. Choose **Run all**.
 
 ## Files
