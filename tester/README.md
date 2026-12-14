@@ -95,9 +95,9 @@ tester/
   lib/runner.js              runs cases, renders results, traceability, export
   lib/levers.js              on-the-fly spec overrides
   tests/*.tests.js           the test cases, one file per page or area
-  spec/design-spec.docx      the bundled spec (v0.8)
+  spec/design-spec.docx      the bundled spec (v1.0)
   spec/design-spec.docx.js   the same, embedded for file://
   tools/embed-spec.sh
 ```
 
-To test another build, change **Target site** (default `../0.8/`), for example to `../0.7.1/`, `../0.7/` or `../0.6/`. Page selectors for the Simulator are collected in `SEL` at the top of `tests/simulator-ui.tests.js`.
+To test another build, change **Target site** (default `../`, the v1.0 release), for example to `../0.8/`, `../0.7.1/`, `../0.7/` or `../0.6/`. Page selectors for the Simulator are collected in `SEL` at the top of `tests/simulator-ui.tests.js`.

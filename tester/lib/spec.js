@@ -341,18 +341,22 @@
     S.versionLog = body(table(section(norm(vlogH), true), 'Version', '§8.5 version log')).map(r => ({ version: cell(r[0]), date: cell(r[1]), author: cell(r[2]), change: cell(r[3]),
       // Paragraphs kept: authors on separate lines of the author cell each wrote the matching paragraph of the change (v0.8).
       authors: (r[2] || []).map(norm).filter(Boolean), paras: (r[3] || []).map(norm).filter(Boolean) }));
-    // The title block names the version. If the version log has a newer number (v0.7.1 kept "v0.7" in its title;
-    // v0.8 logs a "1.0" row), keep the title and note the mismatch for the design-doc checks (SPEC-01).
+    // The title block names the version. If the version log has a newer number, that is the released version: the
+    // v0.8 document logs the "1.0" release (built at the repository root) while its title still says v0.8. Use the
+    // log's number and note the mismatch for the design-doc checks (SPEC-01).
     const vkey = v => { const m = /^v?(\d+(?:\.\d+)*)$/.exec(String(v).trim()); return m ? m[1].split('.').map(Number) : null; };
     const vcmp = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return 0; };
     const newest = S.versionLog.map(x => x.version).filter(vkey).sort((a, b) => vcmp(vkey(a), vkey(b))).pop();
-    S.versionNote = newest && vkey(S.version) && vcmp(vkey(newest), vkey(S.version)) > 0 ? 'The title says ' + S.version + ' but the §8.5 version log goes up to ' + newest + '. The site and this page show ' + S.version + '.' : '';
+    if (newest && vkey(S.version) && vcmp(vkey(newest), vkey(S.version)) > 0) {
+      S.versionNote = 'The title says ' + S.version + ' but the §8.5 version log goes up to ' + newest + '; the site and this page show v' + newest + '. Rename the title to v' + newest + '.';
+      S.version = 'v' + newest;
+    } else S.versionNote = '';
 
     // ---------- interface settings the spec leaves to the build (levers; see README) ----------
     S.ui = {
       // Noun used for each decision in the trade-off and hint sentences (§3.9 "changing [the decision]").
       nouns: { dataSources: 'the data used', modelType: 'the model type', explanation: 'the explanations', humanReview: 'human oversight', fairnessPolicy: 'the fairness safeguards', retraining: 'retraining and hosting', dataRetention: 'data retention', consentFlow: 'the consent flow' },
-      // "Take a brief" challenges (Proposal D). Not in the spec; thresholds as built in 0.8/js/ui-controller.js.
+      // "Take a brief" challenges (Proposal D). Not in the spec; thresholds as built in js/ui-controller.js (v1.0).
       briefs: [
         { title: 'Include without surveilling', t: 0, goals: [['access', 70], ['privacy', 50]] },
         { title: 'Predict well, stay explainable', t: 1, goals: [['viability', 65], ['accountability', 60]] },

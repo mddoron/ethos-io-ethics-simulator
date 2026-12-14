@@ -34,7 +34,7 @@
         t.eq('Dev team', S.group.devTeam.join(' '), txt(f['Dev team']));
         if (U.tbd(S.group.repository) || !S.group.repository) t.eq('Repository (placeholder)', '[TBD]', txt(f['Repository']).replace(/^\[TBD[^\]]*\]$/, '[TBD]'));
         else t.eq('Repository', S.group.repository, txt(f['Repository']));
-        t.eq('Draft version', 'DRAFT ' + S.version, txt(pg.$('.file-card .draft')));
+        t.eq('Version stamp (FINAL from v1.0, DRAFT before)', (/^v?([1-9])/.test(S.version) ? 'FINAL ' : 'DRAFT ') + S.version, txt(pg.$('.file-card .draft')));
         ['fullNames', 'repository', 'pagesUrl'].forEach(k => { if (U.tbd(S.group[k]) || !S.group[k]) t.warn('§0 ' + k + ' is still a placeholder (“' + S.group[k] + '”): fill it in before submission.'); });
         if (S.group.fullNames && !U.tbd(S.group.fullNames)) t.eq('Members row: the §0 full names', S.group.fullNames, txt(f['Members']));
       } });

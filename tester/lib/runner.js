@@ -293,7 +293,7 @@
   // ---------- wiring ----------
   T.opts = { full: true };
   async function init() {
-    $('#site').value = T.harness.H.site = localStorage.getItem('ethos-tester-site') || '../0.8/';
+    $('#site').value = T.harness.H.site = localStorage.getItem('ethos-tester-site') || '../';
     $('#full').checked = T.opts.full = localStorage.getItem('ethos-tester-full') !== '0';
     if (location.protocol === 'file:') $('#file-note').hidden = false;
     try { await loadSpec(); } catch (e) { $('#cases').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; return; }
@@ -319,7 +319,7 @@
     $('#csv').onclick = exportCsv;
     $('#json').onclick = exportJson;
     $('#expand').onclick = () => { const vis = visibleCases(), all = vis.every(c => ST.open[c.id]); vis.forEach(c => (ST.open[c.id] = !all)); renderList(); };
-    $('#site').onchange = e => { T.harness.H.site = e.target.value || '../0.8/'; localStorage.setItem('ethos-tester-site', T.harness.H.site); ST.results = {}; renderList(); };
+    $('#site').onchange = e => { T.harness.H.site = e.target.value || '../'; localStorage.setItem('ethos-tester-site', T.harness.H.site); ST.results = {}; renderList(); };
     $('#full').onchange = e => { T.opts.full = e.target.checked; localStorage.setItem('ethos-tester-full', e.target.checked ? '1' : '0'); };
     $('#show-frames').onchange = e => { T.harness.H.show = e.target.checked; document.body.classList.toggle('show-frames', e.target.checked); };
     $('#docx-input').onchange = e => { if (e.target.files[0]) useDocx(e.target.files[0]).catch(err => alert(err.message)); };
