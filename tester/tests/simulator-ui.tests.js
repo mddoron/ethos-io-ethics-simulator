@@ -391,7 +391,10 @@
           t.eq('Policies that meet it', 0, b.rare);
           click(pg.$(SEL.briefReveal));
           const best = R.properties().best;
-          t.eq('Loads the most balanced policy', R.code(best.p.d), read(pg).code);
+          // Compare the options selected on the page, not the URL: Safari caps history.replaceState at about 100 calls
+          // per 10 seconds, and after the earlier briefs' clicks the site's URL update can be refused (the site catches
+          // that), leaving the old code in the address while the right policy is loaded.
+          t.eq('Loads the most balanced policy', R.code(best.p.d), R.code(read(pg).d));
           t.has('Explains there is no silver bullet', txt(pg.$(SEL.briefNote)), 'None of the ' + n + ' policies');
           t.has('Names the weakest score', txt(pg.$(SEL.briefNote)), 'its weakest score is ' + best.low);
           return;
