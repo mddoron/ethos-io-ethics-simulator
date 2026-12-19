@@ -18,7 +18,7 @@ window.ETHOS_CONTENT = {
   "fullNames": "Sharmaine Cruz, Jess David Doria, Samuel Balmedina, Michael Bernard Bryan Doron, Romilton Sumawang",
   "repository": "https://github.com/mddoron/ethos-io-ethics-simulator/",
   "pagesUrl": "https://mddoron.github.io/ethos-io-ethics-simulator/",
-  "videoUrl": ""
+  "videoUrl": "https://www.youtube.com/watch?v=6ZjITbD-nIY"
  },
  "docTitle": "Credit Scoring Ethics Simulator – Design Specification",
  "version": "v1.0",

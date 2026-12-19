@@ -32,9 +32,15 @@
         h('span', { class: 'k' }, 'Decision'), h('span', null, 'Approve or decline a small personal or micro-business loan'),
         h('span', { class: 'k' }, 'Repository'), h('span', null, g.repository || '[TBD]')))));
 
-  // Exhibit A: the video (F-H3). Paste the YouTube embed URL into the design doc's group details, or into content-data.js.
+  // Exhibit A: the video (F-H3). Paste any YouTube link (watch, youtu.be, shorts or embed) into the design doc's group
+  // details, or into videoUrl in content-data.js. YouTube only plays /embed/ links inside a page, so other forms are
+  // turned into one here; a link that isn't YouTube is used as it is.
+  const embedUrl = u => {
+    const m = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([\w-]{11})/.exec(u || '');
+    return m ? 'https://www.youtube.com/embed/' + m[1] : u;
+  };
   const video = g.videoUrl
-    ? h('div', { class: 'video' }, h('iframe', { src: g.videoUrl, title: 'Ethos.io walkthrough video', allow: 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: true, loading: 'lazy' }))
+    ? h('div', { class: 'video' }, h('iframe', { src: embedUrl(g.videoUrl.trim()), title: 'Ethos.io walkthrough video', allow: 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: true, loading: 'lazy' }))
     : h('div', { class: 'video', role: 'img', 'aria-label': 'Walkthrough video' }, 'Ethos.io · walkthrough video');
   app.appendChild(h('section', { class: 'exhibit' },
     h('div', { class: 'exhibit-side' }, h('span', { class: 'kicker' }, 'Exhibit A'), h('span', { class: 't' }, 'The walkthrough video'), h('span', { class: 's' }, 'A 10–12 minute walk through the simulator.')),
